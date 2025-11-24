@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Produk - ReVero</title>
+    
+    <link rel="stylesheet" href="style.css"> 
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-heart logo-icon"></i>
+                <h1 onclick="window.location.href='index.html'" style="cursor: pointer;">ReVero</h1>
+            </div>
+            
+            <div class="search-and-nav" style="gap: 50px;">
+                <div class="search-bar">
+                    <input type="text" placeholder="Cari produk...">
+                    <button class="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="pakaian-pria.html">Pria</a></li>
+                        <li><a href="pakaian-wanita.html">Wanita</a></li>
+                        <li><a href="pakaian-anak.html">Anak</a></li>
+                        <li><a href="ecopoints.html">EcoPoints</a></li> 
+                        <li><a href="donate-mitra.html">Donasi</a></li>
+                        <li><a href="sale-items.html">Sale</a></li>
+                    </ul>
+                </nav>
+            </div>
+            
+            <div class="icon-profile-group">
+                <i class="fas fa-shopping-cart" style="font-size: 1.3em;"></i>
+                <i class="fas fa-user-circle" onclick="window.location.href='user-profile.html'"></i>
+                <span>User Profile</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container" style="padding: 30px 20px;">
+            <p class="breadcrumb" style="margin: 0 0 20px 0; font-size: 0.9em; color: var(--text-light);">
+                <a href="index.html">Home</a> > <span>Detail Produk</span> > <span id="product-name-breadcrumb">Loading...</span>
+            </p>
+
+            <div class="detail-layout" style="position: relative;">
+                
+                <div class="detail-image-gallery">
+                    <div class="main-image">
+                        <img id="product-image" src="https://via.placeholder.com/600x600?text=Loading..." alt="Product Image" style="width: 100%; max-width: 600px; border-radius: 10px;">
+                    </div>
+                </div>
+
+                <div class="detail-info">
+                    
+                    <div class="product-sidebar-icons">
+                        <i class="far fa-heart"></i> <i class="far fa-envelope"></i> 
+                    </div>
+
+                    <h1 id="product-name-title">Loading...</h1>
+                    
+                    <span id="product-eco-points" style="font-size: 0.9em; color: #e67e22; font-weight: 500;"></span>
+                    
+                    <p id="product-location" style="font-size: 1em; color: #7f8c8d; margin-bottom: 20px; margin-top: 5px;"></p>
+                    
+                    <p class="price-tag" id="product-price" style="margin: 0 0 30px 0; font-size: 1.5em; font-weight: bold; color: #2c3e50;"></p>
+                    
+                    <strong style="display: block; margin-top: 30px;">Pilih Ukuran:</strong>
+                    <div id="size-container" class="size-selector" style="margin-bottom: 20px; display: flex; gap: 10px;">
+                        </div>
+
+                    <div class="action-buttons" style="display: flex; flex-direction: column; gap: 10px;">
+                        <button class="buy-btn" id="buy-now-btn" style="padding: 15px; background-color: #2c3e50; color: white; border: none; cursor: pointer;">Beli Sekarang</button>
+                        <button class="cart-btn" id="add-cart-btn" style="padding: 15px; background-color: white; border: 2px solid #2c3e50; cursor: pointer;">+ Tambah ke Keranjang</button>
+                    </div>
+
+                    <p style="font-weight: 600; font-size: 0.9em; margin-top: 30px;">Detail</p>
+                    <p id="product-description" style="font-size: 0.9em; color: #7f8c8d; line-height: 1.6;"></p>
+                    
+                    <div style="display: flex; align-items: center; margin-top: 20px; font-size: 0.9em;">
+                        <i class="fas fa-store" style="margin-right: 5px;"></i>
+                        <span style="font-weight: 600;">Bogasslabeew Shop</span>
+                        <span style="color: #7f8c8d; margin-left: 5px;">| Jakarta</span>
+                        <div style="margin-left: 10px; color: #f1c40f;">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container" style="text-align: center; padding: 20px;">
+            <p>&copy; 2024 ReVero. All rights reserved.</p>
+        </div>
+    </footer>
+    
+   <script>
+    // 1. DATABASE PRODUK
+    const productDB = {
+
+        // ... data produk lain ...
+
+    "ARS001": { 
+        id: "ARS001", 
+        name: "Jersey Arsenal Home Long Sleeve", 
+        price: 350000, 
+        baseEcoPoints: 60, // Poin tinggi karena barang premium
+        location: "Jakarta Selatan", 
+        sizeOptions: ["M"], // Sesuai gambar hanya Size M
+        
+        // Deskripsi yang lebih detail dan "menjual"
+        description: `
+            <strong>Spesifikasi Produk:</strong><br>
+            - <strong>Kondisi:</strong> Like New (9.5/10), Mulus tanpa cacat.<br>
+            - <strong>Model:</strong> Home Kit Long Sleeve (Lengan Panjang) dengan Kerah.<br>
+            - <strong>Material:</strong> AeroReady Technology, adem dan menyerap keringat.<br>
+            - <strong>Detail:</strong> Logo Bordir, Sponsor "Fly Better" & "Visit Rwanda" utuh.<br>
+            <br>
+            Jersey ini adalah pilihan tepat untuk kolektor atau fans The Gunners. Desain kerah memberikan kesan klasik namun tetap sporty. Sangat jarang ditemukan kondisi sebagus ini untuk lengan panjang!
+        `, 
+        
+        // GANTI INI dengan nama file gambar aslimu, misalnya 'images/arsenal.jpg'
+        imagePlaceholder: "arsendal.png" 
+    },
+
+    // ... data produk lain ...
+        "BAGGY001": { 
+            id: "BAGGY001", 
+            name: "BAGGY JEANS", 
+            price: 75000, 
+            baseEcoPoints: 25, 
+            location: "Surabaya", 
+            sizeOptions: ["S"], 
+            description: "Baggy Jeans size L minus pemakaian wajar. Bahan denim tebal dan nyaman.", 
+            imagePlaceholder: "jeans.png" // Perbaikan sintaks di sini
+        },
+        "SHACK002": { id: "SHACK002", name: "SHACKET JACKET", price: 90000, baseEcoPoints: 30, location: "Jakarta", sizeOptions: ["S"], description: "Jaket Shacket berbahan tebal dan hangat.", imagePlaceholder: "jaket keong.png" },
+        "JKT003": { id: "JKT003", name: "JAKET CANVAS", price: 45000, baseEcoPoints: 30, location: "Bandung", sizeOptions: ["M"], description: "Jaket kanvas vintage merah marun.", imagePlaceholder: "jaket kulit.png" },
+        "TRCK004": { id: "TRCK004", name: "TRACKSUIT", price: 80000, baseEcoPoints: 35, location: "Bali", sizeOptions: [ "L"], description: "Tracksuit kulit patch vintage, kondisi 9/10.", imagePlaceholder: "treksuit.png" },
+        "FLANL005": { id: "FLANL005", name: "JAKET FLANEL", price: 150000, baseEcoPoints: 30, location: "Madura", sizeOptions: ["XL"], description: "Jaket flanel kotak-kotak pink.", imagePlaceholder: "flanel.png" },
+        "JRBY006": { id: "JRBY006", name: "JERSEY RUGBY VINTAGE", price: 120000, baseEcoPoints: 25, location: "Bogor", sizeOptions: ["XL"], description: "Jersey rugby coklat vintage, nomor 39.", imagePlaceholder: "rugby.png" },
+        "MNTP": { id: "MNTP", name: "KEMEJA POLO STRIPPED", price: 190000, baseEcoPoints: 30, location: "Jakarta", sizeOptions: ["M"], description: "Rajutan crop top yang nyaman.", imagePlaceholder: "mantap.png" },
+        "SWTROMB": { id: "SWTROMB", name: "SWEATER OMBRE PINK", price: 220000, baseEcoPoints: 40, location: "Bandung", sizeOptions: ["L"], description: "Celana bahan oversize.", imagePlaceholder: "baju orang dulu.png" },  
+        "MPING": { id: "MPING", name: "SWEATER RAJUT HALUS", price: 185000, baseEcoPoints: 35, location: "Yogyakarta", sizeOptions: ["XL"], description: "BAHANNYA ENAK BANGET", imagePlaceholder: "mping.png" },
+        
+        // --- WANITA ---
+        "CROPKNT": { id: "CROPKNT", name: "CROP KNIT", price: 75000, baseEcoPoints: 20, location: "Surabaya", sizeOptions: ["S"], description: "Rajutan crop top yang nyaman.", imagePlaceholder: "crop abu.png" },
+        "BAJUBI": { id: "BAJUBI", name: "BAJU CROP BIRU", price: 90000, baseEcoPoints: 20, location: "Jakarta", sizeOptions: ["S"], description: "Blouse crop lengan balon biru tua.", imagePlaceholder: "crop biru.png" },
+        "SWTRYU": { id: "SWTRYU", name: "SWEATER DOBEL YU", price: 45000, baseEcoPoints: 20, location: "Bandung", sizeOptions: ["M"], description: "Sweater rajut motif W.", imagePlaceholder: "pink.png" },
+        "OVRSZ": { id: "OVRSZ", name: "CELANA OVERSIZE", price: 80000, baseEcoPoints: 15, location: "Bali", sizeOptions: ["L"], description: "Celana bahan oversize.", imagePlaceholder: "oversize.png" },
+        
+        // --- ANAK ---
+        "TOPANAK": { id: "TOPANAK", name: "TOPI ANAK", price: 75000, baseEcoPoints: 15, location: "Surabaya", sizeOptions: ["All Size"], description: "Topi rajut tebal anak-anak.", imagePlaceholder: "topi bayi.png" },
+        "TASKOR": { id: "TASKOR", name: "TAS KOREA", price: 90000, baseEcoPoints: 45, location: "Jakarta", sizeOptions: ["All Size"], description: "Tas ransel oranye karakter Korea.", imagePlaceholder: "tas oren.png" },
+        "JASUJAN": { id: "JASUJAN", name: "JAS UJAN ANAK", price: 45000, baseEcoPoints: 35, location: "Bandung", sizeOptions: ["M"], description: "Jas hujan anak-anak warna kuning.", imagePlaceholder: "bayi money heist.png" },
+        "PIM": { id: "PIM", name: "SETELAN ANAK BUAT KE PIM", price: 80000, baseEcoPoints: 20, location: "Bali", sizeOptions: ["L"], description: "ANAK ANAK PIK.", imagePlaceholder: "rayyanza.png" },
+
+        // --- SALE ITEMS ---
+        "HOODIE": { id: "HOODIE", name: "HOODIE ENAK", price: 75000, baseEcoPoints: 20, location: "Surabaya", sizeOptions: [ "XL"], description: "Hoodie tebal polos warna hitam.", imagePlaceholder: "hudi.png" },
+        "KAOSBOGO": { id: "KAOSBOGO", name: "KAOS BY ONE GET ONE", price: 90000, baseEcoPoints: 20, location: "Jakarta", sizeOptions: ["S"], description: "Kaos diskon beli satu gratis satu.", imagePlaceholder: "obral baju.png" },
+        "CHINOS": { id: "CHINOS", name: "CELANA CHINOS", price: 45000, baseEcoPoints: 20, location: "Bandung", sizeOptions: ["M"], description: "Celana chinos slim fit.", imagePlaceholder: "chino.png" },
+        "SHRNI": { id: "SHRNI", name: "SETELAN GOLF ONESET", price: 80000, baseEcoPoints: 25, location: "Bali", sizeOptions: [ "XL"], description: "BAJU RASA PEJABAT", imagePlaceholder: "sahroni.png" },
+        "HMLS": { id: "HMLS", name: "ZIPLINE HMLS", price: 150000, baseEcoPoints: 25, location: "Madura", sizeOptions: ["L"], description: "IMAIMAIMAA STARBOYY", imagePlaceholder: "starboy.png" },
+        "NSCR": { id: "NSCR", name: "JAKET NASCAR", price: 120000, baseEcoPoints: 25, location: "Bogor", sizeOptions: [ "XL"], description: "BUSSS LIGHTYEARR", imagePlaceholder: "nascar.png" },
+
+        // --- KOLEKSI PILIHAN ---
+        "ARSNL": { id: "ARSNL", name: "JERSEY BOLA BAGUS", price: 75000, baseEcoPoints: 25, location: "Surabaya", sizeOptions: ["L"], description: "NEXT YEAR IS OUR YEAR", imagePlaceholder: "arsendal tapi putih.png" },
+        "JRBL001": { id: "JRBL001", name: "JERSEY BOLA BAGUS", price: 90000, baseEcoPoints: 25, location: "Jakarta", sizeOptions: ["L"], description: "Jersey bola second dengan kondisi 8/10.", imagePlaceholder: "vardrid.png" },
+        "LBBU": { id: "LBBU", name: "BAJU LEBUWBUW", price: 45000, baseEcoPoints: 25, location: "Bandung", sizeOptions: [ "XL"], description: "LABUBUUUUUU", imagePlaceholder: "lahbobo.png" },
+        "TMRPH": { id: "TMRPH", name: "TOPI MERAH PUTIH", price: 20000, baseEcoPoints: 20, location: "Surabaya", sizeOptions: ["All Size"], description: "Topi sekolah dasar merah putih.", imagePlaceholder: "topi sd.png" },
+        "JNFR": { id: "JNFR", name: "BAJU BEKAS JENIFER", price: 15000, baseEcoPoints: 20, location: "Jakarta", sizeOptions: ["All Size"], description: "OBRAL OBRAL", imagePlaceholder: "baju jennie.png" },
+        "BRCA": { id: "BRCA", name: "BAJU CLUB PAPAN BAWAH", price: 28000, baseEcoPoints: 25, location: "Bandung", sizeOptions: ["L"], description: "VISCA BARCA", imagePlaceholder: "barca.png" },
+
+    };
+    
+    
+    // Helper format Rupiah
+    function formatRupiah(angka) {
+        return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(angka);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Ambil ID dari URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = urlParams.get('id'); 
+        const productData = productDB[productId];
+        
+        let selectedSize = null; // Penampung ukuran
+
+        if (productData) {
+            // Render Data ke Layar
+            document.getElementById('product-name-title').textContent = productData.name;
+            document.getElementById('product-price').textContent = formatRupiah(productData.price);
+            document.getElementById('product-image').src = productData.imagePlaceholder;
+            document.getElementById('product-description').innerHTML = productData.description;
+            
+            if(document.getElementById('product-eco-points')) 
+                document.getElementById('product-eco-points').innerText = "+"+productData.baseEcoPoints + " Eco Points";
+            
+            if(document.getElementById('product-location'))
+                document.getElementById('product-location').innerText = "Dikirim dari " + productData.location;
+
+            // Render Tombol Ukuran
+            const sizeContainer = document.querySelector('.size-selector') || document.getElementById('size-container');
+            sizeContainer.innerHTML = ''; // Bersihkan dulu
+
+            productData.sizeOptions.forEach(size => {
+                const btn = document.createElement('button');
+                btn.innerText = size;
+                // Styling tombol ukuran
+                btn.style.padding = '10px 20px';
+                btn.style.marginRight = '10px';
+                btn.style.border = '1px solid #ccc';
+                btn.style.background = 'white';
+                btn.style.cursor = 'pointer';
+
+                btn.onclick = () => {
+                    // Reset warna tombol lain
+                    Array.from(sizeContainer.children).forEach(b => {
+                        b.style.background = 'white';
+                        b.style.color = 'black';
+                    });
+                    // Warnai tombol aktif
+                    btn.style.background = '#2c3e50';
+                    btn.style.color = 'white';
+                    selectedSize = size;
+                };
+                sizeContainer.appendChild(btn);
+            });
+
+            // --- FUNGSI TOMBOL TAMBAH KE KERANJANG (Sesuai Request) ---
+            // Pastikan tombol di HTML kamu punya ID="add-cart-btn" atau class="cart-btn"
+            // Di sini saya targetkan tombol kedua di container action-buttons
+            const btns = document.querySelectorAll('button');
+            let cartBtn = null;
+            
+            // Mencari tombol yang tulisannya mengandung "Keranjang"
+            btns.forEach(b => {
+                if(b.textContent.includes("Keranjang")) cartBtn = b;
+            });
+
+            if (cartBtn) {
+                cartBtn.onclick = () => {
+                    // 1. Cek Ukuran
+                    if (!selectedSize) {
+                        alert("Harap pilih ukuran terlebih dahulu!");
+                        return;
+                    }
+
+                    // 2. Siapkan Data
+                    const item = {
+                        id: productData.id,
+                        name: productData.name,
+                        price: productData.price,
+                        image: productData.imagePlaceholder,
+                        size: selectedSize,
+                        qty: 1
+                    };
+
+                    // 3. Simpan ke LocalStorage
+                    let cart = JSON.parse(localStorage.getItem('revero_cart')) || [];
+                    cart.push(item);
+                    localStorage.setItem('revero_cart', JSON.stringify(cart));
+
+                    // 4. Feedback
+                    if(confirm("Berhasil masuk keranjang! Mau lihat keranjang sekarang?")) {
+                        window.location.href = 'cart.html';
+                    }
+                };
+            }
+
+            // Fungsi Beli Sekarang
+            const buyBtn = document.getElementById('buy-now-btn') || document.querySelector('.buy-btn');
+            if(buyBtn) {
+                buyBtn.onclick = () => {
+                   if(!selectedSize) { alert("Pilih ukuran dulu!"); return; }
+                   window.location.href = `checkout.html?direct=true&id=${productId}&size=${selectedSize}`;
+                }
+            }
+
+        } else {
+            console.log("Produk tidak ditemukan di database.");
+        }
+    });
+</script>
+
+</body>
+</html>

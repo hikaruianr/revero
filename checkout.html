@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - ReVero</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --accent: #e67e22;
+            --bg-light: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-light);
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        .header {
+            background: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .column {
+            flex: 1;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            min-width: 300px;
+        }
+
+        h2 { margin-top: 0; color: var(--primary); font-size: 1.2em; margin-bottom: 20px; border-bottom: 2px solid #eee; padding-bottom: 10px;}
+
+        /* Form Styles */
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-size: 0.9em; font-weight: 500; }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box; /* Agar padding tidak merusak lebar */
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Shipping Option Styles (BARU) */
+        .shipping-option {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+        }
+        .shipping-option:last-child { border-bottom: none; }
+        .shipping-option input[type="radio"] { width: auto; margin-right: 10px; }
+        .shipping-info { display: flex; align-items: center; }
+
+        /* Summary Styles */
+        .order-item { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.9em; }
+        .total-row { display: flex; justify-content: space-between; font-weight: 700; font-size: 1.1em; margin-top: 20px; padding-top: 10px; border-top: 1px dashed #ccc; }
+
+        /* Payment Select */
+        .payment-method {
+            border: 2px solid var(--primary);
+            padding: 15px;
+            border-radius: 8px;
+            background: #f0f4f8;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        .pay-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            margin-top: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .pay-btn:hover { background-color: #1a252f; }
+
+        /* MODAL QRIS (Popup) */
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7); /* Black w/ opacity */
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+            position: relative;
+            animation: slideDown 0.4s ease;
+        }
+
+        @keyframes slideDown {
+            from {transform: translateY(-50px); opacity: 0;}
+            to {transform: translateY(0); opacity: 1;}
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #aaa;
+        }
+
+        .qris-image {
+            width: 200px;
+            height: 200px;
+            margin: 20px 0;
+            border: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <h1 style="margin:0; font-size: 1.5em;"><i class="fas fa-lock"></i> ReVero Checkout</h1>
+    </header>
+
+    <div class="container">
+        <div class="column">
+            <h2>Alamat Pengiriman</h2>
+            <form id="checkout-form">
+                <div class="form-group">
+                    <label>Nama Lengkap</label>
+                    <input type="text" id="customer-name" placeholder="Contoh: Budi Santoso" required>
+                </div>
+                <div class="form-group">
+                    <label>Nomor WhatsApp</label>
+                    <input type="tel" id="customer-phone" placeholder="0812xxxxx" required>
+                </div>
+                <div class="form-group">
+                    <label>Alamat Lengkap</label>
+                    <textarea rows="3" id="customer-address" placeholder="Jalan, RT/RW, Kota, Kecamatan..." required></textarea>
+                </div>
+            </form>
+
+            <h2 style="margin-top: 30px;">Opsi Jasa Kirim</h2>
+            <div id="shipping-options-container">
+                <div class="shipping-option">
+                    <div class="shipping-info">
+                        <input type="radio" name="shipping" value="JNE" id="shipping-jne" checked>
+                        <label for="shipping-jne">JNE Reguler</label>
+                    </div>
+                    <span>Rp 15.000</span>
+                </div>
+                <div class="shipping-option">
+                    <div class="shipping-info">
+                        <input type="radio" name="shipping" value="JNT" id="shipping-jnt">
+                        <label for="shipping-jnt">J&T Express</label>
+                    </div>
+                    <span>Rp 15.000</span>
+                </div>
+                </div>
+            </div>
+
+        <div class="column">
+            <h2>Ringkasan Pesanan</h2>
+            
+            <div id="order-summary">
+                <p>Memuat produk...</p>
+            </div>
+
+            <div style="margin-top: 30px;">
+                <label>Metode Pembayaran</label>
+                <div class="payment-method">
+                    <i class="fas fa-qrcode" style="font-size: 1.5em;"></i>
+                    <span>QRIS (Scan & Bayar)</span>
+                </div>
+            </div>
+
+            <button class="pay-btn" onclick="showQrisModal()">Bayar Sekarang</button>
+        </div>
+    </div>
+
+    <div id="qrisModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeQrisModal()">&times;</span>
+            <h3 style="color: var(--primary);">Scan QRIS</h3>
+            <p style="font-size: 0.9em; color: #666;">Silakan scan kode di bawah ini menggunakan GoPay, OVO, Dana, atau Mobile Banking.</p>
+            
+            <img id="qris-code-img" src="" alt="QRIS Code" class="qris-image">
+            
+            <p style="font-weight: bold;" id="modal-total-price">Rp 0</p>
+            
+            <button class="pay-btn" style="background-color: #27ae60; margin-top: 10px;" onclick="finishPayment()">Saya Sudah Bayar</button>
+        </div>
+    </div>
+
+    <script>
+    // DATABASE PRODUK (Sama seperti sebelumnya agar sinkron)
+    const productDB = {
+        "BAGGY001": { name: "BAGGY JEANS", price: 75000 },
+        "SHACK002": { name: "SHACKET JACKET", price: 90000 },
+        "JKT003": { name: "JAKET CANVAS", price: 45000 },
+        "TRCK004": { name: "TRACKSUIT", price: 80000 },
+        "FLANL005": { name: "JAKET FLANEL", price: 150000 },
+        "JRBY006": { name: "JERSEY RUGBY VINTAGE", price: 120000 },
+        "CROPKNT": { name: "CROP KNIT", price: 75000 },
+        "BAJUBI": { name: "BAJU CROP BIRU", price: 90000 },
+        "SWTRYU": { name: "SWEATER DOBEL YU", price: 45000 },
+        "CELSZ": { name: "CELANA OVERSIZE", price: 80000 },
+        "TOPANAK": { name: "TOPI ANAK", price: 75000 },
+        "TAS KOR": { name: "TAS KOREA", price: 90000 },
+        "JASUJAN": { name: "JAS UJAN ANAK", price: 45000 },
+        "HOODIE": { name: "HOODIE ENAK", price: 75000 },
+        "KAOSBOGO": { name: "KAOS BY ONE GET ONE", price: 90000 },
+        "CHINOS": { name: "CELANA CHINOS", price: 45002 },
+        "JRBL001": { name: "JERSEY BOLA BAGUS", price: 75000 },
+        "TMRPH": { name: "TOPI MERAH PUTIH", price: 20000 },
+        "ARS001": { name: "Jersey Arsenal Home Long Sleeve", price: 350000 },
+        "MNTP": { name: "KEMEJA POLO STRIPPED", price: 190000 } ,
+        "SWTROMB": { name: "SWEATER OMBRE PINK", price: 220000 } ,
+        "MPING": { name: "SWEATER RAJUT HALUS", price: 185000 } ,
+        "OVRSZ": { name: "CELANA OVERSIZE", price: 80000 } ,
+        "PIM": { name: "SETELAN ANAK BUAT KE PIM", price: 80000 } ,
+        "SHRNI": { name: "SETELAN GOLF ONESET", price: 80000 }, 
+        "HMLS": { name: "ZIPLINE HMLS", price: 150000 },
+        "NSCR": { name: "JAKET NASCAR", price: 120000 } ,
+        "ARSNL": { name: "JERSEY BOLA BAGUS", price: 75000 } ,
+        "LBBU": { name: "BAJU LEBUWBUW", price: 45000 },
+        "JNFR": { name: "BAJU BEKAS JENIFER", price: 15000 }, 
+        "BRCA": { name: "BAJU CLUB PAPAN BAWAH", price: 28000 },
+
+        // Tambahkan ID dan harga lainnya di sini
+    };
+
+    function formatRupiah(angka) {
+        return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(angka);
+    }
+
+    // 1. AMBIL DATA DARI URL (Logika yang sama seperti sebelumnya)
+    const urlParams = new URLSearchParams(window.location.search);
+    const productId = urlParams.get('id');
+    const productSize = urlParams.get('size') || 'L'; 
+    
+    const product = productDB[productId];
+    const productPrice = product ? product.price : 0; 
+    
+    const shippingCost = 15000; 
+    const serviceFeePercentage = 0.05; // 5% Biaya Layanan
+
+    // 2. HITUNG TOTAL TERMASUK BIAYA LAYANAN
+    const serviceFee = productPrice * serviceFeePercentage;
+    const totalPrice = productPrice + shippingCost + serviceFee;
+    
+    // 3. TAMPILKAN DATA DI RINGKASAN
+    if (product) {
+        document.getElementById('order-summary').innerHTML = `
+            <div class="order-item">
+                <span>${product.name} (Size: ${productSize})</span>
+                <span>${formatRupiah(productPrice)}</span>
+            </div>
+            <div class="order-item">
+                <span>Ongkos Kirim (Flat)</span>
+                <span>${formatRupiah(shippingCost)}</span>
+            </div>
+            <div class="order-item" style="font-weight: 500;">
+                <span>Biaya Layanan (5%)</span>
+                <span>${formatRupiah(serviceFee)}</span>
+            </div>
+            <div class="total-row">
+                <span>Total Bayar</span>
+                <span style="color: var(--accent);">${formatRupiah(totalPrice)}</span>
+            </div>
+        `;
+        
+        // Buat QR Code Dinamis
+        const qrData = `Bayar ReVero: ${totalPrice}`; 
+        document.getElementById('qris-code-img').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(qrData)}`;
+        document.getElementById('modal-total-price').textContent = formatRupiah(totalPrice);
+    } else {
+        document.getElementById('order-summary').innerHTML = "<p style='color:red'>Error: Produk tidak ditemukan.</p>";
+    }
+
+    // 4. LOGIKA MODAL (POPUP)
+    function showQrisModal() {
+        // Validasi Form Dulu
+        const name = document.getElementById('customer-name').value;
+        const phone = document.getElementById('customer-phone').value;
+        const address = document.getElementById('customer-address').value;
+
+        if(name === "" || phone === "" || address === "") {
+            alert("Mohon lengkapi Nama, No. WA, dan Alamat dulu ya!");
+            return;
+        }
+
+        // Munculkan Modal
+        document.getElementById('qrisModal').style.display = 'flex';
+    }
+
+    function closeQrisModal() {
+        document.getElementById('qrisModal').style.display = 'none';
+    }
+
+    function finishPayment() {
+        // Logika untuk menyimpan riwayat dan EcoPoints akan terjadi di sini
+        alert("Terima kasih! Pembayaran sedang diverifikasi. Admin kami akan menghubungi WhatsApp Anda.");
+        window.location.href = 'index.html'; // Kembali ke Home
+    }
+
+    // Tutup modal jika klik di luar kotak
+    window.onclick = function(event) {
+        const modal = document.getElementById('qrisModal');
+        if (event.target == modal) {
+            modal.style.display = "none";
+        }
+    }
+</script>
+
+</body>
+</html>

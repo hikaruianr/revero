@@ -1,0 +1,1377 @@
+/* ==================================== */
+/* 1. VARIABEL DAN RESET GLOBAL */
+/* ==================================== */
+:root {
+    --primary-orange: #d18d4d;
+    --secondary-pink: #e0b0a8;
+    --text-dark: #333333;
+    --text-light: #666666;
+    --bg-light: #f9f9f9;
+    --font-primary: 'Poppins', sans-serif;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-primary);
+    color: var(--text-dark);
+    line-height: 1.6;
+    background-color: #ffffff;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* UTILITY CLASSES */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.button-primary {
+    background-color: var(--primary-orange);
+    color: white;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.button-primary:hover {
+    background-color: #c07d3c;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5em;
+    font-weight: 800;
+    margin-bottom: 40px;
+    color: var(--primary-orange);
+}
+
+/* ==================================== */
+/* 2. HEADER & HERO SECTION */
+/* ==================================== */
+.header { padding: 15px 0; border-bottom: 1px solid #eeeeee; }
+.header-content { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+.logo { display: flex; align-items: center; font-size: 1.2em; font-weight: 700; color: var(--primary-orange); }
+.logo-icon { font-size: 24px; margin-right: 5px; }
+.search-and-nav { display: flex; gap: 20px; align-items: center; }
+.search-bar { display: flex; border: 1px solid #ccc; border-radius: 5px; overflow: hidden; }
+.search-bar input[type="text"] { padding: 8px 15px; border: none; outline: none; width: 300px; }
+.search-btn { background-color: var(--primary-orange); color: white; border: none; padding: 8px 15px; cursor: pointer; transition: background-color 0.3s; }
+.main-nav ul { list-style: none; display: flex; gap: 20px; font-weight: 500; }
+.main-nav a:hover { color: var(--primary-orange); }
+.auth-buttons { display: flex; align-items: center; gap: 15px; }
+.sign-in { font-weight: 500; color: var(--primary-orange); cursor: pointer; }
+.sign-up { padding: 8px 18px; }
+
+.hero-section {
+    position: relative;
+    background: url('https://via.placeholder.com/1200x500?text=Hero+Background+Thrift') no-repeat center center/cover;
+    min-height: 500px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 50px;
+    padding-top: 50px;
+}
+.hero-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(0, 0, 0, 0.4); z-index: 1; }
+.hero-content { position: relative; z-index: 2; color: white; padding: 20px; }
+.hero-content h2 { font-size: 3.5em; font-weight: 800; line-height: 1.1; margin-bottom: 10px; }
+.hero-content p { font-size: 1.2em; font-weight: 300; margin-bottom: 30px; }
+.hero-content .sell-btn { padding: 12px 30px; font-size: 1.1em; background-color: var(--primary-orange); }
+
+/* ==================================== */
+/* 3. PRODUCT GRID & CARD */
+/* ==================================== */
+.sale-items-section { padding: 50px 0; background-color: var(--bg-light); }
+.product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
+.product-card { background-color: white; border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); transition: transform 0.3s; margin-bottom: 25px; }
+.product-card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); }
+.product-image { width: 100%; height: 250px; overflow: hidden; border-top-left-radius: 10px; border-top-right-radius: 10px; }
+.product-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+.product-image img:hover { transform: scale(1.05); }
+.product-info { padding: 15px; }
+.product-info h3 { font-size: 1.1em; font-weight: 600; margin-bottom: 2px; }
+.product-info .size { display: block; font-size: 0.9em; color: var(--text-light); margin-bottom: 5px; }
+.product-info .location { display: block; font-size: 0.8em; color: #aaaaaa; }
+.product-info .price-row { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+.product-info .price { font-size: 1.2em; font-weight: 700; color: var(--text-dark); }
+.product-info .sold-out { color: #e35a5a; font-size: 0.85em; font-weight: 500; }
+
+/* Tambahan Eco Points untuk halaman Pakaian Pria */
+.product-info .eco-points {
+    color: var(--primary-orange);
+    font-size: 0.8em;
+    font-weight: 600;
+}
+.product-info .title-and-points {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2px;
+}
+.product-info .title-and-points h3 {
+    margin-bottom: 0;
+}
+
+/* ==================================== */
+/* 4. KOLEKSI PILIHAN SECTION */
+/* ==================================== */
+.collection-section { padding: 70px 0; background-color: var(--secondary-pink); margin-bottom: 50px; }
+.collection-section .section-title { color: var(--primary-orange); font-size: 2.2em; margin-bottom: 20px; }
+.collection-section .collection-header { text-align: center; margin-bottom: 40px; }
+.collection-section .collection-header .button-primary { background: var(--primary-orange); padding: 10px 35px; }
+.collection-section .product-card { background-color: white; border: 1px solid rgba(255, 255, 255, 0.5); box-shadow: none; }
+
+/* ==================================== */
+/* 5. REKOMENDASI SELLER SECTION */
+/* ==================================== */
+.recommendation-section { padding: 50px 0 80px 0; }
+.recommendation-content { display: flex; background-color: var(--bg-light); margin-top: 30px; border-radius: 10px; overflow: hidden; }
+.rec-image-area { flex: 1; min-height: 400px; }
+.rec-image-area img { width: 100%; height: 100%; object-fit: cover; }
+.rec-detail-area { flex: 1; padding: 40px 50px; display: flex; flex-direction: column; justify-content: space-between; }
+.rec-detail-area h3 { font-size: 3em; font-weight: 800; margin-bottom: 5px; color: var(--text-dark); }
+.rec-detail-area .category { font-size: 0.9em; color: var(--text-light); margin-bottom: 20px; }
+.rec-detail-area .description { font-size: 0.9em; color: var(--text-light); line-height: 1.5; margin-top: 10px; }
+.price-and-buy { display: flex; justify-content: space-between; align-items: center; margin-top: 30px; }
+.price-and-buy .price { font-size: 2em; font-weight: 700; }
+.price-and-buy .size-tag { background-color: black; color: white; padding: 5px 15px; border-radius: 5px; font-size: 0.8em; font-weight: 600; }
+.price-and-buy .buy-btn { background: black; color: white; padding: 12px 30px; border-radius: 5px; font-weight: 600; transition: background 0.3s; }
+.selling-points-grid { display: flex; justify-content: space-around; padding: 30px 20px 0 20px; text-align: center; }
+.selling-point { max-width: 25%; }
+.selling-point i { font-size: 1.5em; color: var(--primary-orange); margin-bottom: 5px; }
+.selling-point p { font-size: 0.8em; line-height: 1.3; color: var(--text-light); }
+.selling-point strong { display: block; color: var(--text-dark); font-size: 0.9em; }
+
+/* ==================================== */
+/* 6. FOOTER */
+/* ==================================== */
+.footer { background-color: white; padding: 40px 0 20px 0; border-top: 1px solid #eee; }
+.footer-content { display: flex; justify-content: space-between; align-items: flex-start; }
+.footer-logo-area { display: flex; align-items: center; font-size: 1.5em; font-weight: 700; color: var(--primary-orange); }
+.footer-nav { display: flex; gap: 30px; font-size: 0.9em; font-weight: 500; }
+.footer-nav a { color: var(--text-light); transition: color 0.3s; }
+.footer-nav a:hover { color: var(--primary-orange); }
+.footer-bottom { text-align: center; margin-top: 30px; padding-top: 15px; border-top: 1px solid #eee; font-size: 0.8em; color: var(--text-light); }
+
+
+/* ==================================== */
+/* 7. MODAL STYLING (Sign Up, Sign In, Reseller) */
+/* ==================================== */
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.auth-modal {
+    background-color: white;
+    padding: 30px 40px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+#resellerModal .auth-modal {
+    max-width: 600px;
+    text-align: left;
+    padding: 40px;
+}
+
+.modal-header h2 { font-size: 1.8em; font-weight: 700; margin-bottom: 5px; line-height: 1.2; }
+.modal-header p { font-size: 1em; margin-bottom: 25px; }
+.modal-header a { color: var(--primary-orange); font-weight: 600; cursor: pointer; transition: color 0.3s; }
+.btn-google { display: flex; align-items: center; justify-content: center; width: 100%; padding: 10px 20px; border: 1px solid #ccc; border-radius: 8px; background-color: white; font-size: 1em; font-weight: 500; cursor: pointer; margin-bottom: 20px; }
+.google-icon { width: 20px; height: 20px; margin-right: 10px; }
+.divider { display: flex; align-items: center; text-align: center; margin: 25px 0; font-size: 0.85em; color: #999; }
+.divider::before, .divider::after { content: ''; flex: 1; border-bottom: 1px solid #eee; }
+.divider:not(:empty)::before { margin-right: .5em; }
+.divider:not(:empty)::after { margin-left: .5em; }
+.input-group { margin-bottom: 25px; }
+.input-group input { width: 100%; padding: 10px 0; border: none; border-bottom: 1px solid #ccc; outline: none; font-size: 1em; font-family: var(--font-primary); }
+.input-group input:focus { border-bottom: 1px solid var(--primary-orange); }
+.btn-main { width: 100%; padding: 12px 25px; font-size: 1.1em; font-weight: 600; background-color: var(--primary-orange); border-radius: 8px; margin-top: 5px; margin-bottom: 15px; }
+.modal-footer { font-size: 0.75em; color: #999; text-align: center;}
+.modal-footer a { font-weight: 500; color: #666; text-decoration: underline; }
+
+/* Reseller Modal Specifics */
+.reseller-form-container { display: flex; gap: 30px; margin-top: 30px; }
+.reseller-form-left { flex: 1; }
+.reseller-form-right { flex: 1; }
+.reseller-benefits { list-style: none; padding-left: 0; }
+.reseller-benefits li { margin-bottom: 15px; color: var(--text-dark); font-weight: 500; }
+.reseller-category-selection { margin-top: 30px; margin-bottom: 30px; display: flex; justify-content: space-around; }
+.reseller-category-selection label { font-weight: 500; font-size: 0.9em; }
+.reseller-terms { font-size: 0.8em; text-align: center; margin-bottom: 10px;}
+.reseller-terms input { margin-right: 5px; }
+
+/* ==================================== */
+/* 8. RESPONSIVITAS */
+/* ==================================== */
+@media (max-width: 1024px) {
+    .search-and-nav { flex-direction: column; gap: 10px; margin-top: 10px; }
+    .search-bar input[type="text"] { width: 250px; }
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+    #resellerModal .auth-modal { max-width: 90%; }
+    .reseller-form-container { flex-direction: column; }
+}
+
+@media (max-width: 768px) {
+    .header-content { flex-direction: column; gap: 15px; }
+    .search-and-nav { width: 100%; }
+    .search-bar, .search-bar input[type="text"] { width: 100%; }
+    .auth-buttons { width: 100%; justify-content: space-around; }
+    .product-grid { grid-template-columns: 1fr; }
+    .selling-points-grid { flex-wrap: wrap; gap: 20px; }
+    .selling-point { max-width: 45%; }
+    .rec-detail-area { padding: 30px; }
+}
+
+/* ==================================== */
+/* PERUBAHAN & TAMBAHAN UNTUK HALAMAN KATEGORI */
+/* ==================================== */
+
+/* 1. Perubahan Header (Ikon Keranjang & Profil) */
+.icon-profile-group {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 1.1em;
+}
+
+.icon-profile-group i {
+    cursor: pointer;
+    color: var(--text-dark);
+}
+
+.icon-profile-group span {
+    font-size: 0.9em;
+    font-weight: 500;
+}
+
+/* 2. Style Breadcrumb/Filter Navigasi (Tombol Besar) */
+.filter-nav-section {
+    padding: 30px 0;
+    text-align: center;
+    background-color: white;
+}
+
+.filter-button-group {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.filter-btn {
+    background-color: white;
+    color: var(--text-dark);
+    padding: 10px 30px;
+    border: 1px solid #e0e0e0;
+    border-radius: 5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.filter-btn.active {
+    background-color: var(--primary-orange);
+    color: white;
+    border-color: var(--primary-orange);
+}
+
+.filter-btn:hover:not(.active) {
+    background-color: #f5f5f5;
+}
+
+/* 3. Update Product Card (Eco Points) */
+.product-info .eco-points {
+    color: var(--primary-orange);
+    font-size: 0.8em;
+    font-weight: 600;
+}
+
+.product-info .title-and-points {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2px;
+}
+
+.product-info .title-and-points h3 {
+    margin-bottom: 0;
+}
+
+/* ==================================== */
+/* 9. USER PROFILE PAGE STYLING */
+/* ==================================== */
+.profile-page {
+    padding: 50px 0;
+    background-color: var(--bg-light); /* Latar belakang abu-abu terang */
+    min-height: 80vh;
+}
+
+.profile-container {
+    display: flex;
+    max-width: 1000px;
+    margin: 0 auto;
+    background-color: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+/* Sidebar Navigasi */
+.profile-sidebar {
+    width: 300px;
+    padding: 30px;
+    background-color: white;
+    border-right: 1px solid #eee;
+}
+
+.profile-avatar-area {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.profile-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--primary-orange);
+    margin: 0 auto 10px auto;
+}
+
+.profile-sidebar h2 {
+    font-size: 1.5em;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 30px;
+}
+
+.profile-menu {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 40px;
+}
+
+.profile-menu li a {
+    display: block;
+    padding: 10px 0;
+    font-weight: 500;
+    color: var(--text-light);
+    transition: color 0.2s;
+}
+
+.profile-menu li a:hover,
+.profile-menu li a.active {
+    color: var(--primary-orange);
+    font-weight: 600;
+}
+
+/* Konten Utama Dashboard */
+.profile-content-area {
+    flex-grow: 1;
+    padding: 30px;
+    background-color: var(--bg-light);
+}
+
+.profile-content-area .section-title {
+    text-align: left;
+    color: var(--primary-orange);
+    font-size: 1.8em;
+    margin-bottom: 30px;
+}
+
+.eco-points-box {
+    background-color: rgba(209, 141, 77, 0.1); /* Latar belakang oranye terang */
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.eco-points-box h3 {
+    font-size: 1.1em;
+    font-weight: 600;
+}
+
+.eco-points-box .points {
+    font-size: 3em;
+    font-weight: 800;
+    color: var(--primary-orange);
+    line-height: 1;
+}
+
+.eco-points-box .button-primary {
+    background-color: white;
+    color: var(--primary-orange);
+    border: 1px solid var(--primary-orange);
+    padding: 8px 20px;
+    transition: all 0.2s;
+}
+
+.eco-points-box .button-primary:hover {
+    background-color: var(--primary-orange);
+    color: white;
+}
+
+.selling-items-box {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.selling-items-box p {
+    text-align: center;
+    color: var(--text-light);
+    margin-top: 30px;
+    font-style: italic;
+}
+
+/* Tombol Daftar Reseller */
+.btn-reseller-sidebar {
+    width: 100%;
+    padding: 10px 0;
+    font-weight: 600;
+    margin-top: 20px;
+}
+
+
+/* ==================================== */
+/* 10. MODAL TUKAR POIN STYLING */
+/* (Modal ini menggunakan class modal-overlay yang sudah ada) */
+/* ==================================== */
+.exchange-voucher-list {
+    background-color: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.voucher-item {
+    background-color: #e0e0e0;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.voucher-details h4 {
+    font-size: 1em;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.voucher-details p {
+    font-size: 0.8em;
+    color: #666;
+}
+
+.voucher-claim-btn {
+    background-color: var(--primary-orange);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* ==================================== */
+/* 11. CHECKOUT PAGE STYLING */
+/* ==================================== */
+.checkout-header {
+    background-color: var(--secondary-pink);
+    padding: 20px 0;
+    margin-bottom: 30px;
+}
+
+.checkout-header h1 {
+    font-size: 1.5em;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.checkout-section {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    margin-bottom: 25px;
+}
+
+.section-title-small {
+    font-size: 1.1em;
+    font-weight: 600;
+    color: var(--primary-orange);
+    margin-bottom: 15px;
+}
+
+/* Alamat Pengiriman */
+.address-info {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.address-info p {
+    font-size: 0.9em;
+    color: var(--text-light);
+}
+
+/* Produk Dipesan */
+.product-summary-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr; /* Produk, Harga, Jumlah, Subtotal */
+    gap: 15px;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.product-item-detail {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 0.9em;
+}
+
+.product-item-detail img {
+    width: 60px;
+    height: 60px;
+    border-radius: 5px;
+    object-fit: cover;
+}
+
+/* Opsi Jasa Kirim & Pembayaran */
+.shipping-option, .payment-option {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f0f0;
+    cursor: pointer;
+}
+
+.shipping-option:hover {
+    background-color: #f9f9f9;
+}
+
+.shipping-option img {
+    height: 20px;
+    margin-right: 10px;
+}
+
+.payment-option img {
+    height: 30px;
+}
+
+/* Total Pembayaran */
+.total-summary {
+    float: right;
+    width: 350px;
+    padding: 20px 0;
+}
+
+.total-summary table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.total-summary td {
+    padding: 5px 0;
+    font-size: 0.95em;
+    color: var(--text-dark);
+}
+
+.total-summary .total-row td {
+    font-size: 1.2em;
+    font-weight: 700;
+    color: var(--primary-orange);
+    border-top: 2px solid #ddd;
+    padding-top: 10px;
+}
+
+.checkout-button-area {
+    float: right;
+    margin-top: 20px;
+}
+
+/* --- Perubahan pada Tombol Aksi di Halaman Detail --- */
+.action-buttons .buy-btn {
+    /* Tombol Beli Sekarang (Hitam) */
+    flex: 2;
+    background-color: black; /* Warna Solid Hitam */
+    color: white;
+    padding: 15px 30px;
+    font-size: 1.1em;
+    font-weight: 600;
+    border: 1px solid black;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.action-buttons .cart-btn {
+    /* Tombol Tambah Keranjang (Border Putih) */
+    flex: 2;
+    background-color: white;
+    color: black;
+    padding: 15px 30px;
+    font-size: 1.1em;
+    font-weight: 600;
+    border: 1px solid black; /* Border hitam */
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* --- Ikon Samping --- */
+.product-sidebar-icons {
+    position: absolute;
+    right: 0;
+    top: 50px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    font-size: 1.3em;
+    color: #999;
+}
+
+/* ==================================== */
+/* 12. QRIS PAYMENT PAGE STYLING */
+/* ==================================== */
+.qris-header {
+    background-color: var(--secondary-pink); /* Warna latar belakang header yang sama dengan checkout */
+    padding: 20px 0;
+    margin-bottom: 30px;
+}
+
+.qris-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 50px 0;
+    text-align: center;
+    min-height: 70vh;
+}
+
+.qris-box {
+    background-color: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    max-width: 450px;
+    width: 90%;
+}
+
+.qris-qr-code {
+    width: 250px;
+    height: 250px;
+    margin: 20px auto;
+    border: 1px solid #ddd;
+}
+
+.qris-qr-code img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.qris-info h3 {
+    font-size: 1.2em;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.qris-info p {
+    font-size: 0.9em;
+    color: var(--text-light);
+    margin-bottom: 20px;
+}
+
+.qris-buttons .button-primary {
+    display: block;
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 12px 20px;
+    font-weight: 600;
+}
+
+.qris-buttons .check-status-btn {
+    background-color: white;
+    color: var(--primary-orange);
+    border: 1px solid var(--primary-orange);
+}
+
+/* --- CSS Success Modal (Harus di style.css) --- */
+.success-box {
+    background-color: white;
+    padding: 40px;
+    border-radius: 20px;
+    max-width: 400px;
+    text-align: center;
+}
+
+.success-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: var(--primary-orange);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.5em;
+    margin: 0 auto 20px auto;
+}
+
+.success-box h2 {
+    font-size: 2em;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.success-box p {
+    font-size: 0.9em;
+    color: var(--text-light);
+    margin-bottom: 30px;
+}
+/* Note: class .modal-overlay harus sudah ada di style.css */
+
+/* ==================================== */
+/* 14. DONATE MITRA SOSIAL STYLING */
+/* ==================================== */
+.mitra-section {
+    padding: 50px 0;
+    text-align: center;
+}
+
+.mitra-section .section-title {
+    color: var(--text-dark);
+    font-size: 2.2em;
+}
+
+.mitra-section .mitra-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.mitra-card {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: transform 0.3s;
+    text-align: left;
+}
+
+.mitra-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.mitra-photo {
+    width: 100%;
+    height: 180px;
+    background-color: #f0f0f0;
+    overflow: hidden;
+}
+
+.mitra-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.mitra-info {
+    padding: 15px;
+}
+
+.mitra-info h4 {
+    font-size: 1.2em;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.mitra-info .location {
+    font-size: 0.9em;
+    color: var(--text-light);
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.mitra-info .location i {
+    margin-right: 5px;
+    color: #999;
+}
+
+.mitra-info .description {
+    font-size: 0.85em;
+    color: var(--text-dark);
+    margin-bottom: 20px;
+}
+
+.mitra-card .button-primary {
+    width: 100%;
+    padding: 10px;
+    font-size: 1em;
+    background-color: #a0845a; /* Warna coklat tua untuk tombol pilih */
+}
+
+/* ==================================== */
+/* 15. CART PAGE STYLING */
+/* ==================================== */
+.cart-page {
+    padding: 50px 0;
+    min-height: 70vh;
+}
+
+.cart-layout {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+.cart-items-list {
+    flex: 2; /* List item lebih besar */
+}
+
+.cart-summary {
+    flex: 1; /* Ringkasan lebih kecil */
+    background-color: var(--bg-light);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    position: sticky; /* Agar ringkasan tetap terlihat saat scroll */
+    top: 20px;
+}
+
+.cart-item {
+    display: grid;
+    grid-template-columns: 80px 2fr 1fr 1fr 50px; /* Image, Detail, Quantity, Price, Remove */
+    gap: 15px;
+    align-items: center;
+    background-color: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    margin-bottom: 15px;
+}
+
+.cart-item-image img {
+    width: 100%;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.cart-item-details h4 {
+    font-size: 1em;
+    font-weight: 600;
+}
+
+.cart-item-details p {
+    font-size: 0.8em;
+    color: var(--text-light);
+}
+
+.cart-item-quantity input {
+    width: 50px;
+    padding: 5px;
+    text-align: center;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.cart-item-remove button {
+    background: none;
+    border: none;
+    color: #e35a5a;
+    cursor: pointer;
+    font-size: 1.1em;
+}
+
+/* Ringkasan Keranjang */
+.cart-summary-total {
+    font-size: 1.5em;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-top: 15px;
+    border-top: 1px solid #ddd;
+    padding-top: 10px;
+}
+
+.cart-summary .button-primary {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+}
+
+/* --- Modifikasi Utama CART PAGE STYLING di style.css --- */
+.cart-page {
+    padding: 0; /* Hapus padding atas agar header menyatu */
+    min-height: 80vh;
+}
+
+.cart-header-title {
+    /* Gaya untuk header Keranjang Saya */
+    background-color: var(--bg-light); /* Asumsi warna header ini */
+    padding: 20px 0;
+    font-size: 1.5em;
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+.cart-layout {
+    /* Ubah layout agar tidak ada sidebar summary yang sticky */
+    display: block;
+    padding: 30px 0;
+}
+
+/* Container untuk produk per toko */
+.seller-cart-container {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    margin-bottom: 30px;
+}
+
+/* Header produk (seller) */
+.product-list-header {
+    display: grid;
+    grid-template-columns: 5% 40% 15% 15% 15% 10%; /* Checkbox, Produk, Harga, Jumlah, Subtotal, Hapus */
+    align-items: center;
+    padding: 15px 20px;
+    font-weight: 600;
+    color: var(--text-light);
+    border-bottom: 1px solid #eee;
+}
+
+/* Header Rinci Produk (Penjual) */
+.seller-info-row {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    font-weight: 500;
+    color: var(--text-dark);
+}
+.seller-info-row i {
+    margin-right: 8px;
+    color: #666;
+}
+
+/* Item produk di dalam keranjang */
+.cart-item-row {
+    display: grid;
+    grid-template-columns: 5% 40% 15% 15% 15% 10%;
+    align-items: center;
+    padding: 10px 20px;
+    border-top: 1px solid #eee;
+    font-size: 0.95em;
+}
+
+.cart-item-image-detail {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.cart-item-image-detail img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+/* Ringkasan Total Pembayaran (Footer Keranjang) */
+.cart-checkout-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: white;
+    padding: 15px 20px;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 30px;
+}
+
+.cart-total-display {
+    text-align: right;
+    font-size: 1.1em;
+    font-weight: 500;
+}
+.cart-total-display strong {
+    font-size: 1.5em;
+    font-weight: 700;
+    color: var(--primary-orange);
+}
+
+/* style.css: Tambahkan CSS EcoPoints dan Carbon Message */
+
+/* Tambahkan di akhir file */
+/* ==================================== */
+/* 16. ECO POINTS PAGE STYLING */
+/* ==================================== */
+.ecopoints-section {
+    padding: 50px 0;
+    min-height: 70vh;
+}
+.ecopoints-content {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+.ecopoints-content h2 {
+    color: var(--primary-orange);
+    margin-bottom: 15px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+.ecopoints-content p {
+    margin-bottom: 20px;
+    line-height: 1.6;
+    color: var(--text-dark);
+}
+
+/* Carbon Message (Pesan Sukses Pembelian) */
+.carbon-message {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #e6ffe6;
+    border: 1px solid #cce6cc;
+    border-radius: 8px;
+    font-weight: 600;
+    color: #008000;
+}
+
+/* --- Tambahkan di bagian akhir file style.css --- */
+
+@media (max-width: 480px) {
+    /* Target layar ponsel yang sempit */
+    
+    .auth-modal {
+        /* Mengurangi padding horizontal (30px 40px menjadi 20px 20px) */
+        padding: 20px;
+    }
+
+    .auth-modal .modal-header h2 {
+        /* Sedikit mengecilkan judul agar tidak pecah */
+        font-size: 1.5em;
+    }
+}
+
+/* style.css: Perbaiki kelas .auth-modal */
+
+.auth-modal {
+    background-color: white;
+    padding: 30px 40px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 400px; 
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    
+    /* 🔴 PERBAIKAN TINGGI DAN SCROLL UTAMA: */
+    max-height: 90vh; /* Batasi tinggi modal hingga 90% tinggi viewport */
+    overflow-y: auto;  /* Izinkan scroll vertikal hanya di dalam kotak modal */
+    
+    /* Pastikan posisi relatif untuk z-index jika diperlukan */
+    position: relative; 
+}
+
+/* style.css: Perbaiki kelas .modal-overlay */
+
+.modal-overlay {
+    display: none; 
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+    
+    /* 🔴 PERBAIKAN CENTERING: Gunakan align-items yang fleksibel */
+    display: flex; 
+    justify-content: center;
+    align-items: center; /* Menengahkan secara vertikal */
+    
+    /* Penting: Pastikan tidak ada padding di overlay */
+    padding: 0; 
+}
+
+/* style.css: Perbarui kelas .input-group */
+.input-group {
+    margin-bottom: 15px; /* Kurangi jarak vertikal agar form lebih ringkas */
+}
+/* style.css: Perbarui kelas .auth-modal */
+.auth-modal {
+    /* ... (kode lainnya) ... */
+    
+    /* 🔴 Perbaikan Kunci: Membatasi tinggi dan mengizinkan scroll internal */
+    max-height: 90vh; /* Batasi tinggi modal hingga 90% tinggi viewport */
+    overflow-y: auto;  /* Izinkan scroll vertikal hanya di dalam kotak modal jika konten melebihi 90vh */
+    
+    /* Untuk mendapatkan ruang vertikal ekstra (optional): */
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+/* Container Utama Rekomendasi */
+.recommendation-section {
+    margin: 40px 100px;
+    text-align: left;
+}
+
+.recommendation-card {
+    display: flex;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1); /* Bayangan lembut premium */
+    border: 1px solid #eee;
+    transition: transform 0.3s ease;
+    position: relative;
+}
+
+.recommendation-card:hover {
+    transform: translateY(-5px); /* Efek naik saat ditunjuk mouse */
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+/* Label "RARE ITEM" di pojok */
+.badge-rare {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background-color: #e74c3c; /* Merah menyala */
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    font-weight: 700;
+    z-index: 10;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* Bagian Gambar */
+.rec-image-container {
+    flex: 1;
+    min-height: 300px;
+    position: relative;
+    overflow: hidden;
+}
+
+.rec-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.recommendation-card:hover .rec-image-container img {
+    transform: scale(1.05); /* Zoom in halus saat hover */
+}
+
+/* Bagian Info Teks */
+.rec-info {
+    flex: 1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.rec-subtitle {
+    color: #e67e22; /* Warna oranye primary */
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9em;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.rec-title {
+    font-size: 2em;
+    font-weight: 800;
+    color: #2c3e50;
+    margin: 0 0 15px 0;
+    line-height: 1.2;
+}
+
+.rec-specs {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.spec-tag {
+    background: #f8f9fa;
+    border: 1px solid #ddd;
+    padding: 8px 15px;
+    border-radius: 8px;
+    font-size: 0.9em;
+    color: #555;
+    font-weight: 500;
+}
+
+.rec-price-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.rec-price {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+/* Tombol Buy Now Keren */
+.btn-premium {
+    background-color: #2c3e50;
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-premium:hover {
+    background-color: #e67e22; /* Berubah jadi oranye saat hover */
+    padding-right: 40px; /* Efek memanjang sedikit */
+}
+
+/* Responsif untuk HP (Gambar jadi di atas) */
+@media (max-width: 768px) {
+    .recommendation-card {
+        flex-direction: column;
+    }
+    .rec-image-container {
+        min-height: 250px;
+    }
+    .rec-info {
+        padding: 25px;
+    }
+    .rec-title {
+        font-size: 1.5em;
+    }
+}
+
+/* --- HERO SECTION / BANNER UTAMA --- */
+.hero-banner {
+    /* Langkah 1: Pasang Gambar & Overlay Gelap */
+    /* linear-gradient(rgba...) itu fungsinya bikin lapisan hitam transparan */
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                url('https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?q=80&w=1920&auto=format&fit=crop'); 
+    
+    /* Pengaturan agar gambar pas dan responsif */
+    background-size: cover;   /* Memaksa gambar memenuhi kotak */
+    background-position: center; /* Fokus gambar di tengah */
+    background-repeat: no-repeat;
+    
+    /* Tinggi Banner */
+    height: 500px; /* Bisa diatur sesuai selera, misal 60vh (60% layar) */
+    width: 100%;
+    
+    /* Langkah 2: Menengahkan Teks (Flexbox) */
+    display: flex;
+    flex-direction: column; /* Susun atas-bawah */
+    align-items: center;    /* Tengah secara horizontal */
+    justify-content: center; /* Tengah secara vertikal */
+    text-align: center;
+    color: white;
+}
+
+/* Judul Besar */
+.hero-banner h1 {
+    font-size: 3.5rem; /* Ukuran besar */
+    margin-bottom: 20px;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5); /* Bayangan teks biar jelas */
+}
+
+/* Langkah 3: Membuat Tombol SHOP NOW Responsif */
+.btn-shop-now {
+    display: inline-block;
+    padding: 15px 40px;      /* Jarak dalam tombol */
+    background-color: #e67e22; /* Warna Oranye ReVero (sesuai logo) */
+    color: white;
+    text-decoration: none;   /* Hilangkan garis bawah link */
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 50px;     /* Membuat tombol bulat (kapsul) */
+    transition: all 0.3s ease; /* Efek halus saat kursor lewat */
+    border: 2px solid #e67e22;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+/* Efek saat mouse diarahkan ke tombol (Hover) */
+.btn-shop-now:hover {
+    background-color: transparent; /* Latar jadi transparan */
+    color: #e67e22; /* Teks jadi oranye */
+    border: 2px solid #e67e22;
+    transform: translateY(-3px); /* Tombol naik sedikit */
+    box-shadow: 0 5px 15px rgba(230, 126, 34, 0.4); /* Efek cahaya */
+}
+
+/* RESPONSIF: Tampilan untuk HP */
+@media (max-width: 768px) {
+    .hero-banner {
+        height: 350px; /* Banner lebih pendek di HP */
+    }
+    .hero-banner h1 {
+        font-size: 2rem; /* Font lebih kecil di HP */
+    }
+    .btn-shop-now {
+        padding: 12px 30px;
+        font-size: 0.9rem;
+    }
+}

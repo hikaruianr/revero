@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembayaran QRIS - ReVero</title>
+    
+    <link rel="stylesheet" href="style.css"> 
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header class="header qris-header">
+        <div class="container header-content" style="justify-content: flex-start; gap: 20px;">
+            <div class="logo">
+                <i class="fas fa-heart logo-icon"></i>
+                <h1 onclick="window.location.href='index.html'" style="cursor: pointer;">ReVero</h1>
+            </div>
+            <h1 style="font-size: 1.5em; font-weight: 700; color: var(--text-dark);">Checkout</h1>
+        </div>
+    </header>
+
+    <main>
+        <div class="qris-content">
+            <div class="qris-box">
+                <div class="qris-info">
+                    <h3>ReVero</h3>
+                    <p>Baggy Jeans x1</p>
+                    <p style="font-size: 1.5em; font-weight: 700; color: var(--text-dark);">Rp 88.750</p>
+                </div>
+                
+                <div class="qris-qr-code">
+                    <img src="barcode.png" alt="QRIS Code">
+                </div>
+                
+                <p style="font-size: 0.8em; color: #999;">
+                    Berlaku Hingga: 20 November 2025, 10:43<br>
+                    Menerima pembayaran melalui aplikasi dibawah ini
+                </p>
+                <div style="margin-top: 10px;">
+                    <img src="gpn.png" alt="GPN" style="height: 30px;">
+                </div>
+                <p style="font-size: 0.8em; color: #999; margin-top: 10px;">
+                    Dan merchant lain yang menerima pembayaran QRIS
+                </p>
+                
+                <div class="qris-buttons" style="margin-top: 30px;">
+                    <button class="button-primary unduh-qris-btn">Unduh QRIS</button>
+                    <button class="button-primary check-status-btn" id="checkStatus">Cek Status Pembayaran</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            </div>
+    </footer>
+
+    <div class="modal-overlay" id="successModal" style="z-index: 1050;">
+        <div class="success-box">
+            <div class="success-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <h2>PEMBAYARAN BERHASIL</h2>
+            <p>Kamu mendapatkan 20 EcoPoints!</p>
+            
+            <button class="button-primary" onclick="window.location.href='index.html'">
+                Kembali ke Beranda
+            </button>
+        </div>
+    </div>
+
+   <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const checkStatusBtn = document.getElementById('checkStatus');
+        const successModal = document.getElementById('successModal');
+        
+        // --- FUNGSI MODAL ---
+        const openModal = (modal) => {
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        };
+
+        // Tombol Cek Status sekarang hanya membuka modal dan menyimpan poin
+        checkStatusBtn.addEventListener('click', () => {
+            
+            // 1. Ambil Poin yang Sudah Ada dari localStorage (atau default 0 jika belum ada)
+            let currentPoints = parseInt(localStorage.getItem('userEcoPoints')) || 0;
+            
+            // 2. Tambahkan Poin Baru (20 poin dari transaksi ini)
+            const pointsEarned = 20;
+            let newTotalPoints = currentPoints + pointsEarned;
+            
+            // 3. Simpan Total Poin Baru ke localStorage
+            localStorage.setItem('userEcoPoints', newTotalPoints);
+            
+            // 4. Tampilkan Pop-up Sukses
+            openModal(successModal);
+        });
+    });
+</script>
+</body>
+</html>

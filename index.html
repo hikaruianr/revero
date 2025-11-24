@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReVero - Jual Beli Preloved & Thrift</title>
+    <link rel="stylesheet" href="style.css"> 
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-heart logo-icon"></i>
+                <h1 id="logo-home-link" style="cursor: pointer;" onclick="window.location.href='index.html'">ReVero</h1>
+            </div>
+            
+            <div class="search-and-nav">
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="pakaian-pria.html">Pria</a></li>
+                        <li><a href="pakaian-wanita.html">Wanita</a></li>
+                        <li><a href="pakaian-anak.html">Anak</a></li>
+                        <li><a href="ecopoints.html">EcoPoints</a></li> 
+                        <li><a href="donate-mitra.html">Donasi</a></li>
+                        <li><a href="sale-items.html">Sale</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="search-bar">
+                <input type="text" placeholder="Cari produk...">
+                <button class="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+            
+            <div class="auth-buttons" id="auth-buttons-container">
+                </div>
+        </div>
+    </header>
+
+    <main>
+<section class="hero-banner">
+    <div class="container">
+        <h1>Jual-Beli<br>Preloved & Thrift</h1>
+        
+        <a href="koleksi-pilihan.html" class="btn-shop-now">SHOP NOW</a>
+    </div>
+</section>
+<div id="koleksi-terbaru"></div>
+
+        <section class="sale-items-section" id="sale-items-section">
+            <div class="container">
+                <h2 class="section-title">Sale Items</h2>
+                
+                <div class="product-grid">
+                    <a href="product-detail.html?id=BAGGY001" style="text-decoration: none;"> <div class="product-card"> <div class="product-image"><img src="jeans.png" alt="Baggy+Jeans"></div> <div class="product-info"><div class="title-and-points"><h3>Baggy Jeans</h3><span class="eco-points">25 Eco Points</span></div><span class="size">L</span><span class="location">Surabaya</span><div class="price-row"><span class="price">Rp 75.000</span></div></div></div> </a>
+                    <a href="product-detail.html?id=SHACK002" style="text-decoration: none;"> <div class="product-card"> <div class="product-image"><img src="jaket keong.png" alt="Shacket+Jacket"></div> <div class="product-info"><div class="title-and-points"><h3>Shacket Jacket</h3><span class="eco-points">30 Eco Points</span></div><span class="size">S</span><span class="location">Jakarta</span><div class="price-row"><span class="price">Rp 90.000</span></div></div></div> </a>
+                    <a href="product-detail.html?id=JKT003" style="text-decoration: none;"> <div class="product-card"> <div class="product-image"><img src="jaket kulit.png" alt="Jaket+Canvas"></div> <div class="product-info"><div class="title-and-points"><h3>Jaket Canvas</h3><span class="eco-points">30 Eco Points</span></div><span class="size">M</span><span class="location">Bandung</span><div class="price-row"><span class="price">Rp 45.000</span><span class="sold-out">Terjual Habis</span></div></div></div> </a>
+                    <a href="product-detail.html?id=TRCK004" style="text-decoration: none;"> <div class="product-card"> <div class="product-image"><img src="treksuit.png" alt="Tracksuit"></div> <div class="product-info"><div class="title-and-points"><h3>Tracksuit</h3><span class="eco-points">35 Eco Points</span></div><span class="size">M</span><span class="location">Bali</span><div class="price-row"><span class="price">Rp 80.000</span><span class="sold-out">Terjual Habis</span></div></div></div> </a>
+                    <a href="product-detail.html?id=FLANL005" style="text-decoration: none;"> <div class="product-card"> <div class="product-image"><img src="flanel.png" alt="Jaket+Flanel"></div> <div class="product-info"><div class="title-and-points"><h3>Jaket Flanel</h3><span class="eco-points">30 Eco Points</span></div><span class="size">L</span><span class="location">Madura</span><div class="price-row"><span class="price">Rp 150.000</span></div></div></div> </a>
+                    <a href="product-detail.html?id=JRBY006" style="text-decoration: none;"> <div class="product-card"> <div class="product-image"><img src="rugby.png" alt="Jersey+Rugby+Vintage"></div> <div class="product-info"><div class="title-and-points"><h3>Jersey Rugby Vintage</h3><span class="eco-points">25 Eco Points</span></div><span class="size">XL</span><span class="location">Bogor</span><div class="price-row"><span class="price">Rp 120.000</span></div></div></div> </a>
+                </div>
+                
+               
+            </div>
+        </section>
+
+        <section class="collection-section" id="collection-items-section">
+            <div class="container">
+                <div class="collection-header">
+                    <h2 class="section-title">Koleksi Pilihan</h2>
+                    <button class="button-primary" onclick="window.location.href='koleksi-pilihan.html'">Buy Now</button>
+                </div>
+                
+                <div class="product-grid">
+                    <a href="product-detail.html?id=MNTP" style="text-decoration: none;"> <div class="product-card"> <div class="product-image"><img src="mantap.png" alt="Kemeja+Polo+Bergaris"></div> <div class="product-info"><div class="title-and-points"><h3>Kemeja Polo Striped</h3><span class="eco-points">30 Eco Points</span></div><span class="size">S</span><span class="location">Jakarta</span><div class="price-row"><span class="price">Rp 190.000</span></div></div></div> </a>
+                    <a href="product-detail.html?id=SWTROMB" style="text-decoration: none;"> <div class="product-card"> <div class="product-image"><img src="baju orang dulu.png" alt="Sweater+Pink+Ombre"></div> <div class="product-info"><div class="title-and-points"><h3>Sweater Ombre Pink</h3><span class="eco-points">40 Eco Points</span></div><span class="size">M</span><span class="location">Bandung</span><div class="price-row"><span class="price">Rp 220.000</span></div></div></div> </a>
+                    <a href="product-detail.html?id=MPING" style="text-decoration: none;"> <div class="product-card"> <div class="product-image"><img src="mping.png"" alt="Sweater+Rajut+Pink"></div> <div class="product-info"><div class="title-and-points"><h3>Sweater Rajut Halus</h3><span class="eco-points">35 Eco Points</span></div><span class="size">L</span><span class="location">Yogyakarta</span><div class="price-row"><span class="price">Rp 185.000</span></div></div></div> </a>
+                </div>
+            </div>
+        </section>
+<section class="container recommendation-section">
+    <h2 style="margin-bottom: 20px; color: #333;">Rekomendasi Seller 🔥</h2>
+    
+    <div class="recommendation-card">
+        <div class="badge-rare"><i class="fas fa-star"></i> RARE ITEM</div>
+        
+        <div class="rec-image-container">
+            <img src="arsendal.png" alt="Jersey Arsenal Long Sleeve">
+        </div>
+        
+        <div class="rec-info">
+            <span class="rec-subtitle">Special Collection</span>
+            <h3 class="rec-title">Arsenal Home Long Sleeve (Vintage)</h3>
+            
+            <p style="color: #666; margin-bottom: 20px; line-height: 1.6;">
+                Jersey langka dengan kondisi <strong>9.5/10 (Like New)</strong>. Model kerah klasik dan lengan panjang yang sulit ditemukan di pasaran saat ini. Wajib punya untuk Gooners!
+            </p>
+
+            <div class="rec-specs">
+                <span class="spec-tag"><i class="fas fa-ruler"></i> Size M</span>
+                <span class="spec-tag"><i class="fas fa-check-circle"></i> Original</span>
+                <span class="spec-tag"><i class="fas fa-box-open"></i> Ready Stock</span>
+            </div>
+
+            <div style="border-top: 1px dashed #ddd; margin: 10px 0;"></div>
+
+            <div class="rec-price-row">
+                <div class="rec-price">Rp 350.000</div>
+                
+                <button class="btn-premium" onclick="window.location.href='product-detail.html?id=ARS001'">
+                    Beli Sekarang <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+    
+    <div class="modal-overlay" id="signupModal" style="display: none;"> 
+        <div class="auth-modal">
+            
+            <div class="modal-header">
+                <h2>Bikin akun ReVero buat <br> jual, beli & donasi</h2>
+                <p>Sudah punya akun? <a href="#" class="modal-login-link">Masuk</a></p>
+            </div>
+
+            <button class="btn-google">
+                <img src="google.png" alt="Google Icon" class="google-icon">
+                Masuk lewat Google
+            </button>
+
+            <div class="divider">atau</div>
+            
+            <form class="signup-form" id="signup-form-id">
+                <div class="input-group"><input type="text" placeholder="Nama lengkap" required></div>
+                <div class="input-group"><input type="email" placeholder="Email" required></div>
+                <div class="input-group"><input type="text" placeholder="Username" required></div>
+                <div class="input-group"><input type="password" placeholder="Password" required></div>
+                
+                <button type="submit" class="button-primary btn-main">Daftar</button>
+            </form>
+
+            <div class="modal-footer">
+                By joining, you agree to the <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="signInModal" style="display: none;">
+        <div class="auth-modal">
+            
+            <div class="modal-header">
+                <h2>Masuk akun ReVero buat <br> jual, beli & donasi</h2>
+                <p>Belum punya akun? <a href="#" class="modal-signup-link">Daftar</a></p>
+            </div>
+
+            <button class="btn-google">
+                <img src="google.png" alt="Google Icon" class="google-icon">
+                Masuk lewat Google
+            </button>
+
+            <div class="divider">atau</div>
+            
+            <form class="login-form" id="login-form-id">
+                <div class="input-group"><input type="text" placeholder="Username atau email" required></div>
+                <div class="input-group">
+                    <input type="password" placeholder="Password" required>
+                    <a href="#" style="float: right; font-size: 0.8em; color: var(--primary-orange); margin-top: 5px;">Lupa password?</a>
+                </div>
+                
+                <button type="submit" class="button-primary btn-main" style="margin-top: 30px;">Login</button>
+            </form>
+
+            <div class="modal-footer" style="margin-top: 20px;">
+                </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="resellerModal" style="display: none;">
+        <div class="auth-modal">
+            
+            <div class="modal-header" style="text-align: center;">
+                <h2>Gabung Jadi Reseller ReVero!</h2>
+                <p>Dapatkan keuntungan lebih & berkontribusi untuk lingkungan</p>
+            </div>
+
+            <div class="reseller-form-container">
+                <div class="reseller-form-left">
+                    <div class="input-group"><input type="text" placeholder="Nama Lengkap" required style="border: 1px solid #ccc; border-radius: 5px; padding: 10px;"></div>
+                    <div class="input-group"><input type="text" placeholder="Nomor Telepon/WA" required style="border: 1px solid #ccc; border-radius: 5px; padding: 10px;"></div>
+                    <div class="input-group"><input type="text" placeholder="Alamat Lengkap" required style="border: 1px solid #ccc; border-radius: 5px; padding: 10px;"></div>
+                </div>
+                <div class="reseller-form-right">
+                    <ul class="reseller-benefits">
+                        <li>Eco-Points Lebih Besar</li>
+                        <li>Akses Fitur Khusus Penjual</li>
+                        <li>Eco Points Lebih Besar</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <p style="font-weight: 600; font-size: 0.9em; text-align: center;">Pilih Kategori Barang Dijual (Minimal 1)</p>
+            <div class="reseller-category-selection">
+                <label><input type="checkbox" name="category" value="pria"> Pakaian Pria</label>
+                <label><input type="checkbox" name="category" value="wanita"> Pakaian Wanita</label>
+                <label><input type="checkbox" name="category" value="anak"> Pakaian Anak</label>
+            </div>
+
+            <div class="reseller-terms">
+                <label><input type="checkbox" required> Saya menyetujui syarat dan ketentuan sebagai Reseller Revero</label>
+            </div>
+            
+            <button type="submit" class="button-primary btn-main">Daftar Sekarang</button>
+        </div>
+    </div>
+
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo-area">
+                    <i class="fas fa-heart logo-icon" style="font-size: 28px; margin-right: 8px;"></i>
+                    ReVero
+                </div>
+            <div class="footer-bottom">
+                &copy; 2025 ReVero. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+
+        const filterProducts = () => {
+    // 1. Ambil input pencarian
+    const searchInput = document.querySelector('.search-bar input[type="text"]');
+    if (!searchInput) return;
+
+    const filterText = searchInput.value.toLowerCase();
+    
+    // 2. Tentukan container yang berisi produk (Ini adalah kunci: mencari semua kartu produk)
+    // Mencari semua grid produk di halaman (baik itu 'sale-items-section' atau 'product-grid')
+    const productContainers = document.querySelectorAll('.product-grid');
+    
+    productContainers.forEach(container => {
+        // Iterasi melalui semua elemen tautan (<a>) yang membungkus kartu produk
+        const links = container.querySelectorAll('a');
+
+        links.forEach(link => {
+            const card = link.querySelector('.product-card');
+            if (!card) return;
+
+            // Ambil nama produk dari elemen h3
+            const productNameElement = card.querySelector('.product-info h3');
+            const productName = productNameElement ? productNameElement.textContent.toLowerCase() : '';
+
+            // Tampilkan atau sembunyikan tautan kartu
+            if (productName.includes(filterText)) {
+                link.style.display = ''; // Tampilkan
+            } else {
+                link.style.display = 'none'; // Sembunyikan
+            }
+        });
+    });
+};
+
+// 3. Pasang Listener pada Input dan Tombol Search
+document.addEventListener('DOMContentLoaded', () => {
+    const searchInput = document.querySelector('.search-bar input[type="text"]');
+    const searchButton = document.querySelector('.search-btn');
+
+    if (searchInput) {
+        // Pasang listener untuk event 'keyup' (saat user mengetik)
+        searchInput.addEventListener('keyup', filterProducts);
+    }
+    
+    if (searchButton) {
+        // Pasang listener untuk event 'click' tombol cari
+        searchButton.addEventListener('click', filterProducts);
+    }
+    
+    // ... (Sisa kode JS DOMContentLoaded Anda yang sudah ada) ...
+});
+        // FUNGSI UTAMA UNTUK MENGGANTI TOMBOL AUTH DENGAN IKON USER PROFILE
+        const updateAuthUI = (isLoggedIn) => {
+            const container = document.getElementById('auth-buttons-container');
+            container.innerHTML = ''; // Bersihkan konten yang sudah ada
+
+            // 1. Tambahkan Ikon Keranjang (Selalu terlihat)
+            container.innerHTML += `<i class="fas fa-shopping-cart" style="font-size: 1.3em; cursor: pointer; margin-right: 15px;" id="openCart"></i>`;
+
+            if (isLoggedIn) {
+                // STATE LOGGED IN: Tampilkan Keranjang & Ikon Profile
+                container.innerHTML += `
+                    <i class="fas fa-user-circle" style="font-size: 1.3em; cursor: pointer;" onclick="window.location.href='user-profile.html'"></i>
+                    <span style="font-weight: 500;">User Profile</span>
+                `;
+            } else {
+                // STATE LOGGED OUT: Tampilkan Tombol Sign In/Up (Desain Awal)
+                container.innerHTML += `
+                    <a href="#" class="sign-in" id="openSignIn">Sign In</a> 
+                    <button class="button-primary sign-up" id="openSignUp">Sign Up</button>
+                `;
+            }
+            
+            // Re-init listener untuk tombol yang baru dibuat
+            initAuthListeners();
+        };
+
+        // FUNGSI UNTUK INISIALISASI LISTENER AUTH BARU
+        const initAuthListeners = () => {
+            // Dapatkan elemen modal lagi (karena mungkin elemen lama sudah dihapus)
+            const signupModal = document.getElementById('signupModal');
+            const signInModal = document.getElementById('signInModal');
+            
+            const openSignUp = document.getElementById('openSignUp');
+            const openSignIn = document.getElementById('openSignIn');
+            const openCart = document.getElementById('openCart');
+            
+            // 1. Listeners Navigasi
+            if (openCart) openCart.addEventListener('click', () => { window.location.href = 'cart.html'; });
+
+            // 2. Listeners Modal
+            if (openSignUp && signupModal) openSignUp.addEventListener('click', (e) => { e.preventDefault(); openModal(signupModal); });
+            if (openSignIn && signInModal) openSignIn.addEventListener('click', (e) => { e.preventDefault(); openModal(signInModal); });
+            
+            // 3. Listeners Pertukaran Modal (di dalam modal)
+            document.querySelector('.modal-login-link')?.addEventListener('click', (e) => { e.preventDefault(); openModal(document.getElementById('signInModal')); });
+            document.querySelector('.modal-signup-link')?.addEventListener('click', (e) => { e.preventDefault(); openModal(document.getElementById('signupModal')); });
+
+            // Listener penutup modal saat klik di luar area modal (overlay)
+            const modals = [signupModal, signInModal, document.getElementById('resellerModal')];
+            modals.forEach(modal => {
+                if (modal) { 
+                    modal.addEventListener('click', (e) => {
+                        if (e.target.classList.contains('modal-overlay')) {
+                            closeAllModals();
+                        }
+                    });
+                }
+            });
+        };
+        
+        // --- FUNGSI MODAL ---
+        const openModal = (modal) => {
+            // Sembunyikan semua modal sebelum menampilkan yang baru
+            closeAllModals();
+            
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        };
+
+        const closeAllModals = () => {
+            const modalIds = ['signupModal', 'signInModal', 'resellerModal'];
+            modalIds.forEach(id => {
+                const modal = document.getElementById(id);
+                if (modal) modal.style.display = 'none';
+            });
+            document.body.style.overflow = 'auto';
+        };
+        
+        // --- LOGIKA FORM SUBMISSION (Simulasi) ---
+        
+        // A. SUBMIT DAFTAR (SIGN UP)
+        const signupForm = document.getElementById('signup-form-id');
+        if (signupForm) {
+            signupForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                closeAllModals();
+                sessionStorage.setItem('userLoggedIn', 'true'); // Tandai user sudah login
+                updateAuthUI(true); // Update tampilan header
+                alert("Pendaftaran berhasil! Selamat datang di ReVero.");
+            });
+        }
+
+        // B. SUBMIT MASUK (SIGN IN)
+        const loginForm = document.getElementById('login-form-id');
+        if (loginForm) {
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                closeAllModals();
+                sessionStorage.setItem('userLoggedIn', 'true'); // Tandai user sudah login
+                updateAuthUI(true); // Update tampilan header
+                alert("Login berhasil! Selamat datang di ReVero.");
+            });
+        }
+        
+        // C. RESELLER FORM (Tidak ada di index.html, tapi listener tetap dipertahankan jika ada)
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            // 2. SIMULASI LOGIN STATUS
+            const isLoggedIn = sessionStorage.getItem('userLoggedIn') === 'true';
+            updateAuthUI(isLoggedIn); 
+
+        });
+
+
+    </script>
+</body>
+</html>

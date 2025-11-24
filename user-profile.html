@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile - ReVero</title>
+    
+    <link rel="stylesheet" href="style.css"> 
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-heart logo-icon"></i>
+                <h1 onclick="window.location.href='index.html'" style="cursor: pointer;">ReVero</h1>
+            </div>
+            
+            <div class="search-and-nav" style="gap: 20px;">
+                <div class="search-bar">
+                    <input type="text" placeholder="Cari produk...">
+                    <button class="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="pakaian-pria.html">Pria</a></li>
+                        <li><a href="pakaian-wanita.html">Wanita</a></li>
+                        <li><a href="pakaian-anak.html">Anak</a></li>
+                        <li><a href="ecopoints.html">EcoPoints</a></li>
+                        <li><a href="donate-mitra.html">Donasi</a></li>
+                        <li><a href="sale-items.html">Sale</a></li>
+                    </ul>
+                </nav>
+            </div>
+            
+            <div class="icon-profile-group">
+                <i class="fas fa-shopping-cart" style="font-size: 1.3em;"></i>
+                <i class="fas fa-user-circle"></i>
+                <span>User Profile</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="profile-page">
+        <div class="profile-container">
+            <div class="profile-sidebar">
+                <div class="profile-avatar-area">
+                    <img src="pandu mantep.jpg" alt="Avatar Pandu Mantep" class="profile-avatar">
+                    <h2>Pandu Mantep</h2>
+                </div>
+                
+                <ul class="profile-menu">
+                    <li><a href="#" class="active" id="viewProfile">Profil Saya</a></li>
+                    <li><a href="#">Riwayat</a></li>
+                    <li><a href="#">Favorit</a></li>
+                    <li><a href="#">Pengaturan</a></li>
+                </ul>
+
+                <button class="button-primary btn-reseller-sidebar" id="viewJualForm" style="width: 100%;">Jual</button>
+            </div>
+
+            <div class="profile-content-area">
+                
+                <div id="default-profile-view">
+                    <h1 class="section-title">USER PROFILE</h1>
+
+                    <div class="eco-points-box">
+                        <div>
+                            <h3>Total Eco Points Anda</h3>
+                            <p class="points" id="profile-eco-points">0</p>
+                        </div>
+                        <button class="button-primary" id="openVoucherModal">Tukar Poin</button>
+                    </div>
+
+                    <div class="selling-items-box">
+                        <h3>Item yang Dijual</h3>
+                        
+                        <div id="item-jual-list">
+                            <p id="no-item-message">Tidak ada item yang dijual</p>
+                        </div>
+                        
+                    </div>
+                </div>
+
+                <div id="sell-form-view" style="display: none;">
+                    <h1 class="section-title">USER PROFILE</h1>
+
+                    <div class="selling-items-box">
+                        <h3>Item yang Dijual</h3>
+                        <form id="upload-item-form">
+                            <div class="input-group">
+                                <input type="text" placeholder="Nama Item" required>
+                            </div>
+                            <div class="input-group">
+                                <input type="text" placeholder="Deskripsi" required>
+                            </div>
+                            <div class="input-group">
+                                <input type="text" placeholder="Ukuran" required>
+                            </div>
+                            <div class="input-group">
+                                <input type="number" id="item-selling-price" placeholder="Harga Jual (Rp)" required min="1000"> 
+                            </div>
+                            
+                            <div style="display: flex; align-items: flex-end; justify-content: space-between;">
+                                <div style="border: 2px dashed #ccc; width: 100px; height: 100px; display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 10px;">
+                                    <i class="fas fa-plus" style="margin-right: 0;"></i>
+                                </div>
+                                
+                                <button type="submit" class="button-primary" style="padding: 10px 30px;">Tambah Item</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo-area">
+                    <i class="fas fa-heart logo-icon" style="font-size: 28px; margin-right: 8px;"></i>
+                    ReVero
+                </div>
+                <div class="footer-nav">
+                    <a href="#">Support Center</a>
+                    <a href="#">Invoicing</a>
+                    <a href="#">Contract</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Blog</a>
+                    <a href="#">FAQs</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2025 ReVero. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal-overlay" id="voucherModal" style="display: none;"> 
+        <div class="exchange-voucher-list">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                <h2 style="font-size: 1.5em; font-weight: 700;">Tukar EcoPoints dengan Voucher!</h2>
+                <button style="background: none; border: none; font-size: 1.5em; cursor: pointer;" id="closeVoucherModal">X</button>
+            </div>
+
+            <div class="voucher-item">
+                <div class="voucher-details">
+                    <h4>Diskon Rp 10.000 minimal belanja Rp 50.000</h4>
+                    <p>Berlaku Hingga: 25-11-2025</p>
+                </div>
+                <button class="voucher-claim-btn">Klaim</button>
+            </div>
+            
+            </div>
+    </div>
+    
+    <div class="modal-overlay" id="verificationSuccessModal" style="display: none;">
+        <div class="success-box">
+            <div class="success-icon" style="color: white; background-color: var(--primary-orange); border: none;">
+                <i class="fas fa-check"></i>
+            </div>
+            <h2>Item berhasil diverifikasi</h2>
+            
+            <button class="button-primary" id="lanjutkan-jual-btn" style="width: 100%;">Lanjutkan</button>
+        </div>
+    </div>
+
+    <script>
+    // --- FUNGSI UTAMA UNTUK MUAT ULANG TAMPILAN ---
+    const loadEcoPoints = () => {
+         const ecoPointsDisplay = document.getElementById('profile-eco-points');
+         let savedPoints = parseInt(localStorage.getItem('userEcoPoints')) || 0;
+         ecoPointsDisplay.textContent = savedPoints;
+         return savedPoints;
+    };
+    
+    const loadSellingItems = () => {
+        const listContainer = document.getElementById('item-jual-list');
+        let items = JSON.parse(localStorage.getItem('sellingItems')) || [];
+        listContainer.innerHTML = ''; 
+
+        if (items.length === 0) {
+            listContainer.innerHTML = `<p id="no-item-message">Tidak ada item yang dijual</p>`;
+            return;
+        }
+        
+        items.forEach(item => {
+            const itemHTML = `
+                <div style="margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px;">
+                    <div style="display: flex; align-items: center;">
+                        <img src="${item.image}" alt="${item.name}" style="width: 60px; height: 60px; object-fit: cover; border-radius: 5px; margin-right: 15px;">
+                        <div>
+                            <h4 style="font-size: 1em; font-weight: 600;">${item.name}</h4>
+                            <p style="color: var(--text-dark); font-weight: 700;">Rp ${item.price.toLocaleString('id-ID')}</p>
+                            <p style="font-size: 0.8em; color: green;">Status: ${item.status === 'verified' ? 'Terverifikasi' : 'Pending'}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            listContainer.innerHTML += itemHTML;
+        });
+    };
+
+    // --- FUNGSI MODAL ---
+    const openModal = (modal) => {
+        // Sembunyikan semua modal sebelum menampilkan yang baru
+        const verificationSuccessModal = document.getElementById('verificationSuccessModal');
+        const voucherModal = document.getElementById('voucherModal');
+        
+        if (voucherModal) voucherModal.style.display = 'none';
+        if (verificationSuccessModal) verificationSuccessModal.style.display = 'none';
+        
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    };
+
+    const closeModal = (modal) => {
+        modal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+    };
+    
+    // --- INIT ---
+    document.addEventListener('DOMContentLoaded', () => {
+        const defaultView = document.getElementById('default-profile-view');
+        const sellFormView = document.getElementById('sell-form-view');
+        const viewJualBtn = document.getElementById('viewJualForm');
+        const viewProfileBtn = document.getElementById('viewProfile'); 
+        const uploadForm = document.getElementById('upload-item-form');
+        const successModal = document.getElementById('verificationSuccessModal');
+        const openVoucherModal = document.getElementById('openVoucherModal');
+        const closeVoucherModal = document.getElementById('closeVoucherModal');
+        
+        // Fungsi untuk mengganti tampilan
+        const switchView = (target) => {
+            defaultView.style.display = target === 'profile' ? 'block' : 'none';
+            sellFormView.style.display = target === 'form' ? 'block' : 'none';
+            if (target === 'profile') loadSellingItems(); 
+            
+            // Mengganti class active di sidebar
+            viewProfileBtn.classList.toggle('active', target === 'profile');
+            viewJualBtn.classList.toggle('active', target === 'form');
+        };
+        
+        // Listener Sidebar
+        viewJualBtn.addEventListener('click', () => switchView('form'));
+        viewProfileBtn.addEventListener('click', () => switchView('profile'));
+
+        // 1. Logic Form Submission (Tambah Item)
+        uploadForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const itemName = uploadForm.querySelector('input[placeholder="Nama Item"]').value;
+            const itemSize = uploadForm.querySelector('input[placeholder="Ukuran"]').value;
+            const inputPriceElement = document.getElementById('item-selling-price');
+            
+            // 🔴 MENGAMBIL HARGA DARI INPUT USER
+            const itemPrice = parseInt(inputPriceElement.value) || 0;
+            
+            // Simpan data item yang akan dijual di localStorage
+            let sellingItems = JSON.parse(localStorage.getItem('sellingItems')) || [];
+            sellingItems.push({ 
+                name: itemName, 
+                price: itemPrice, // Harga dari input user
+                size: itemSize,
+                image: 'https://via.placeholder.com/100x100?text=' + itemName.split(' ')[0], 
+                status: 'verified' 
+            });
+            localStorage.setItem('sellingItems', JSON.stringify(sellingItems));
+            
+            // Tambahkan 20 Eco Points ke total pengguna
+            let currentPoints = parseInt(localStorage.getItem('userEcoPoints')) || 0;
+            localStorage.setItem('userEcoPoints', currentPoints + 20); // Penambahan Poin
+            
+            // Reset form dan tampilkan modal sukses verifikasi
+            uploadForm.reset();
+            loadEcoPoints(); // Update tampilan poin di dashboard
+            openModal(successModal);
+        });
+
+        // 2. Tombol 'Lanjutkan' di modal verifikasi
+        document.getElementById('lanjutkan-jual-btn')?.addEventListener('click', () => {
+            closeModal(successModal);
+            switchView('profile'); // Kembali ke tampilan profile (dashboard)
+        });
+        
+        // Listener Modal Tukar Poin
+        if (openVoucherModal) openVoucherModal.addEventListener('click', () => openModal(document.getElementById('voucherModal')));
+        if (closeVoucherModal) closeVoucherModal.addEventListener('click', () => closeModal(document.getElementById('voucherModal')));
+
+        // Muat data awal
+        loadEcoPoints();
+        loadSellingItems();
+    });
+    </script>
+</body>
+</html>

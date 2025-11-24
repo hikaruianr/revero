@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keranjang – ReVero</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        :root { --primary: #ff6b35; --text: #222; --text-light: #777; --bg: #fafafa; --border: #e4e4e4; }
+        body { font-family: Poppins, sans-serif; margin: 0; background: var(--bg); padding-bottom: 80px; }
+        
+        /* HEADER */
+        header { background: white; padding: 15px 20px; display: flex; align-items: center; gap: 14px; border-bottom: 1px solid var(--border); }
+        header h1 { font-size: 22px; font-weight: 700; margin: 0; cursor: pointer; color: var(--text); }
+        header span { font-size: 15px; color: var(--text-light); margin-left: auto; font-weight: 500; }
+
+        /* LAYOUT */
+        .container { max-width: 1200px; margin: auto; padding: 20px; }
+        
+        .cart-header-grid { 
+            display: grid; grid-template-columns: 40px 1fr 150px 150px 150px 60px; 
+            padding: 12px 10px; font-weight: 600; color: var(--text-light); 
+            border-bottom: 2px solid var(--border); 
+        }
+
+        /* CART ITEM */
+        .cart-item { 
+            display: grid; grid-template-columns: 40px 1fr 150px 150px 150px 60px; 
+            align-items: center; padding: 15px 10px; background: white; 
+            margin-top: 10px; border-radius: 10px; border: 1px solid var(--border); 
+        }
+        .cart-item img { height: 70px; width: 70px; border-radius: 8px; object-fit: cover; }
+        .item-info { display: flex; align-items: center; gap: 14px; }
+        .item-info h4 { margin: 0; font-size: 16px; font-weight: 600; }
+        .item-info p { margin: 2px 0 0; font-size: 13px; color: var(--text-light); }
+        .qty-input { padding: 6px; width: 50px; border-radius: 6px; border: 1px solid var(--border); text-align: center; }
+
+        /* FOOTER CHECKOUT */
+        .checkout-bar { 
+            background: white; position: fixed; bottom: 0; left: 0; right: 0; 
+            padding: 15px 20px; display: flex; justify-content: space-between; 
+            align-items: center; border-top: 1px solid var(--border); box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+        }
+        .total { font-size: 16px; font-weight: 600; }
+        .btn-checkout { 
+            background: var(--primary); color: white; padding: 12px 32px; 
+            border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; 
+        }
+        .btn-checkout:hover { background: #e65a25; }
+        
+        /* Empty State */
+        .empty-msg { text-align: center; margin-top: 50px; color: var(--text-light); display: none; }
+
+        /* Responsive Mobile */
+        @media (max-width: 768px) {
+            .cart-header-grid { display: none; }
+            .cart-item { grid-template-columns: 1fr; gap: 15px; text-align: center; position: relative; }
+            .cart-item img { margin: 0 auto; }
+            .item-info { flex-direction: column; }
+            .qty-input { margin: 10px auto; display: block; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1 onclick="window.location.href='index.html'">ReVero</h1>
+        <span>Keranjang Saya</span>
+    </header>
+
+    <main class="container">
+        <div class="cart-header-grid" id="header-grid">
+            <div>#</div>
+            <div>Produk</div>
+            <div>Harga</div>
+            <div>Jumlah</div>
+            <div>Subtotal</div>
+            <div>Hapus</div>
+        </div>
+
+        <div id="cart-items-container">
+            </div>
+
+        <div id="empty-msg" class="empty-msg">
+            <i class="fas fa-shopping-basket" style="font-size: 3em; margin-bottom: 10px;"></i>
+            <p>Keranjangmu kosong.</p>
+            <a href="index.html" style="color: var(--primary); font-weight: bold;">Belanja Dulu Yuk!</a>
+        </div>
+    </main>
+
+    <div class="checkout-bar" id="checkout-bar">
+        <div class="total">Total: <span id="grand-total">Rp 0</span></div>
+        
+        <button class="btn-checkout" onclick="prosesCheckout()">Checkout <i class="fas fa-arrow-right"></i></button>
+    </div>
+
+    <script>
+        function formatRupiah(angka) {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(angka);
+        }
+
+        // FUNGSI UTAMA: TAMPILKAN KERANJANG
+        function renderCart() {
+            // 1. Ambil data dari LocalStorage
+            let cart = JSON.parse(localStorage.getItem('revero_cart')) || [];
+            const container = document.getElementById('cart-items-container');
+            const emptyMsg = document.getElementById('empty-msg');
+            const headerGrid = document.getElementById('header-grid');
+            const checkoutBar = document.getElementById('checkout-bar');
+            
+            container.innerHTML = '';
+            let totalBelanja = 0;
+
+            // 2. Cek Kosong atau Tidak
+            if (cart.length === 0) {
+                emptyMsg.style.display = 'block';
+                headerGrid.style.display = 'none';
+                checkoutBar.style.display = 'none';
+                return;
+            } else {
+                emptyMsg.style.display = 'none';
+                headerGrid.style.display = 'grid';
+                checkoutBar.style.display = 'flex';
+            }
+
+            // 3. Looping Data
+            cart.forEach((item, index) => {
+                totalBelanja += item.price; 
+                
+                // --- LOGIKA GAMBAR LEBIH PINTAR ---
+                // Cek apakah properti 'image' ada? Jika tidak, cek 'imagePlaceholder'. 
+                // Jika tidak ada juga, pakai gambar dummy abu-abu.
+                const gambarProduk = item.image || item.imagePlaceholder || 'https://via.placeholder.com/70?text=No+Img';
+                
+                // Masukkan HTML Item ke Container
+                container.innerHTML += `
+                    <div class="cart-item">
+                        <div><input type="checkbox" checked></div>
+                        
+                        <div class="item-info">
+                            <img src="${gambarProduk}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/70?text=Error'">
+                            <div>
+                                <h4>${item.name}</h4>
+                                <p>Size: ${item.size}</p>
+                            </div>
+                        </div>
+
+                        <div>${formatRupiah(item.price)}</div>
+
+                        <div>
+                            <input type="number" class="qty-input" value="1" min="1" disabled>
+                        </div>
+
+                        <div style="font-weight:bold; color:var(--primary);">${formatRupiah(item.price)}</div>
+
+                        <div>
+                            <button onclick="hapusItem(${index})" style="color: #e35a5a; background:none; border:none; cursor:pointer; font-size: 1.2em;">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // 4. Update Total di Bawah
+            document.getElementById('grand-total').textContent = formatRupiah(totalBelanja);
+        }
+
+        // FUNGSI HAPUS
+        function hapusItem(index) {
+            let cart = JSON.parse(localStorage.getItem('revero_cart')) || [];
+            cart.splice(index, 1);
+            localStorage.setItem('revero_cart', JSON.stringify(cart));
+            renderCart(); // Render ulang
+        }
+
+        // FUNGSI CHECKOUT
+        function prosesCheckout() {
+            let cart = JSON.parse(localStorage.getItem('revero_cart')) || [];
+            if(cart.length === 0) {
+                alert("Keranjang kosong!");
+            } else {
+                // Pastikan nama file checkout benar
+                window.location.href = 'checkout2.html';
+            }
+        }
+
+        // Jalankan saat halaman dibuka
+        document.addEventListener('DOMContentLoaded', renderCart);
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout Donasi - ReVero</title>
+
+    <link rel="stylesheet" href="style.css"> 
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        .header-logo-img {
+            height: 42px;
+            width: auto;
+            border-radius: 8px;
+            object-fit: contain;
+        }
+        .shipping-logo, .payment-logo {
+            height: 28px;
+            width: auto;
+            object-fit: contain;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header checkout-header">
+    <div class="container header-content" style="justify-content: flex-start; gap: 14px;">
+
+        <div class="logo" style="display: flex; align-items: center; gap: 10px; cursor:pointer;"
+             onclick="window.location.href='index.html'">
+
+            <!-- GANTI LOGO REVERO DI SINI -->
+            <img src="revero.png" class="header-logo-img" alt="ReVero Logo">
+
+            <h1>ReVero</h1>
+        </div>
+
+        <h1>Checkout Donasi</h1>
+    </div>
+</header>
+
+<main class="container">
+
+    <!-- ALAMAT -->
+    <div class="checkout-section">
+        <h2 class="section-title-small">Alamat Pengiriman</h2>
+
+        <div class="address-info">
+            <div>
+                <p style="font-weight: 600;">Hikaru Ian</p>
+                <p>(+62 834 5678 9101)</p>
+            </div>
+
+            <p style="text-align: right;">
+                9, Jl. Malaka II No.40, RT.9/RW.6, Malaka Sari, Duren Sawit, Jakarta Timur
+            </p>
+        </div>
+    </div>
+
+    <!-- JASA KIRIM -->
+    <div class="checkout-section">
+        <h2 class="section-title-small">Opsi Jasa Kirim</h2>
+
+        <div class="shipping-option">
+            <label style="display:flex; align-items:center; gap:10px;">
+                <input type="radio" name="shipping" checked>
+
+                <!-- GANTI LOGO JNE -->
+                <img src="jne.png" class="shipping-logo">
+
+                JNE Reguler
+            </label>
+        </div>
+
+        <div class="shipping-option">
+            <label style="display:flex; align-items:center; gap:10px;">
+                <input type="radio" name="shipping">
+
+                <img src="anteraja.png" class="shipping-logo">
+
+                AnterAja
+            </label>
+        </div>
+    </div>
+
+    <!-- PEMBAYARAN -->
+    <div class="checkout-section">
+        <h2 class="section-title-small">Metode Pembayaran</h2>
+
+        <div class="payment-option">
+            <label style="display:flex; align-items:center; gap:10px;">
+                <input type="radio" name="payment" checked>
+
+                <!-- GANTI LOGO QRIS -->
+                <img src="qris.png" class="payment-logo">
+
+                QRIS
+            </label>
+        </div>
+    </div>
+
+    <!-- TOMBOL -->
+    <div style="padding-bottom: 60px; text-align: right;">
+        <div class="checkout-button-area">
+            <button class="button-primary" style="padding: 15px 50px;" id="startOngkirPayment">
+                Bayar Ongkir
+            </button>
+        </div>
+    </div>
+
+</main>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+    const btn = document.getElementById('startOngkirPayment');
+
+    btn.addEventListener('click', () => {
+        sessionStorage.setItem('ongkirFee', 10000);
+        window.location.href = 'donate-qris.html';
+    });
+});
+</script>
+
+</body>
+</html>

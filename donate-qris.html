@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembayaran Ongkir Donasi - ReVero</title>
+    
+    <link rel="stylesheet" href="style.css"> 
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header class="header qris-header">
+        <div class="container header-content" style="justify-content: flex-start; gap: 20px;">
+            <div class="logo">
+                <i class="fas fa-heart logo-icon"></i>
+                <h1 onclick="window.location.href='index.html'" style="cursor: pointer;">ReVero</h1>
+            </div>
+            <h1 style="font-size: 1.5em; font-weight: 700; color: var(--text-dark);">Bayar Ongkir</h1> </div>
+    </header>
+
+    <main>
+        <div class="qris-content">
+            <div class="qris-box">
+                <div class="qris-info">
+                    <h3>ReVero Donasi</h3>
+                    <p style="font-size: 1.5em; font-weight: 700; color: var(--text-dark);" id="ongkir-amount">Rp 10.000</p>
+                </div>
+                
+                <div class="qris-qr-code">
+                    <img src="barcode.png" alt="QRIS Code">
+                </div>
+                
+                <p style="font-size: 0.8em; color: #999;">
+                    Berlaku Hingga: 20 November 2025, 10:43<br>
+                    Menerima pembayaran melalui aplikasi dibawah ini
+                </p>
+                <div style="margin-top: 10px;">
+                    <img src="gpn.png" alt="GPN" style="height: 30px;">
+                </div>
+                
+                <div class="qris-buttons" style="margin-top: 30px;">
+                    <button class="button-primary unduh-qris-btn">Unduh QRIS</button>
+                    <button class="button-primary check-status-btn" id="checkDonasiStatus">Cek Status Pembayaran</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const checkStatusBtn = document.getElementById('checkDonasiStatus');
+            const ongkirAmount = sessionStorage.getItem('ongkirFee');
+            
+            // Tampilkan jumlah ongkir yang dibayar
+            if (ongkirAmount) {
+                document.getElementById('ongkir-amount').textContent = `Rp ${parseInt(ongkirAmount).toLocaleString('id-ID')}`;
+            }
+
+            // Tombol Cek Status akan menuntun ke Halaman Pembayaran Sukses Donasi
+            checkStatusBtn.addEventListener('click', () => {
+                window.location.href = 'donate-success.html';
+            });
+        });
+    </script>
+</body>
+</html>
